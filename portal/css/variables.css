@@ -1,0 +1,37 @@
+/* =========================================
+   RD COACHING - DESIGN SYSTEM
+   Smart Design Hub
+========================================= */
+
+:root {
+
+    --color-bg: #071015;
+    --color-surface: #0d1b22;
+    --color-card: #12262d;
+    --color-input: #0a171d;
+
+    --color-primary: #23e6d1;
+    --color-primary-hover: #18cbb9;
+    --color-primary-soft: rgba(35, 230, 209, 0.10);
+
+    --color-text: #f3f7f8;
+    --color-muted: #8ca3ac;
+    --color-border: rgba(255, 255, 255, 0.09);
+
+    --color-success: #34d399;
+    --color-danger: #f87171;
+    --color-warning: #fbbf24;
+
+    --font-main: "Manrope", sans-serif;
+    --font-heading: "Barlow Condensed", sans-serif;
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+
+    --shadow-card: 0 25px 80px rgba(0, 0, 0, 0.30);
+
+    --transition: 0.25s ease;
+
+}

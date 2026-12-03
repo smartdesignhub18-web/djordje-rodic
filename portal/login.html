@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="sr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#071015">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Prijava | RĐ Coaching</title>
+
+    <link rel="icon"
+          type="image/png"
+          href="../images/favicon-mr.png">
+
+    <!-- FONTOVI -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/auth.css">
+
+</head>
+
+<body>
+
+    <main class="auth-page">
+
+        <!-- LEVA STRANA -->
+
+        <section class="auth-visual">
+
+            <a href="../index.html" class="auth-brand">
+
+                <img src="../images/logo-mr.png"
+                     alt="RĐ Coaching">
+
+                <div class="brand-name">
+                    RODIĆ
+                    <small>COACHING</small>
+                </div>
+
+            </a>
+
+            <div class="visual-content">
+
+                <div class="visual-label">
+                    Personal coaching platform
+                </div>
+
+                <h1>
+                    Tvoja snaga.
+                    <span>Tvoj napredak.</span>
+                </h1>
+
+                <p class="visual-description">
+                    Sve što ti je potrebno za ostvarivanje
+                    ciljeva, na jednom mestu. Treniraj pametnije,
+                    prati svoje rezultate i postani najbolja
+                    verzija sebe.
+                </p>
+
+                <div class="auth-features">
+
+                    <div class="auth-feature">
+
+                        <i data-lucide="dumbbell"></i>
+
+                        <span>
+                            Individualni treninzi
+                        </span>
+
+                    </div>
+
+                    <div class="auth-feature">
+
+                        <i data-lucide="utensils"></i>
+
+                        <span>
+                            Personalizovana ishrana
+                        </span>
+
+                    </div>
+
+                    <div class="auth-feature">
+
+                        <i data-lucide="chart-no-axes-combined"></i>
+
+                        <span>
+                            Praćenje napretka
+                        </span>
+
+                    </div>
+
+                    <div class="auth-feature">
+
+                        <i data-lucide="message-circle"></i>
+
+                        <span>
+                            Direktan kontakt sa trenerom
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="visual-footer">
+                RĐ Coaching — BUILT FOR PROGRESS
+            </div>
+
+        </section>
+
+
+        <!-- DESNA STRANA -->
+
+        <section class="auth-main">
+
+            <div class="auth-card">
+
+                <img src="../images/logo-mr.png"
+                     alt="RĐ Coaching"
+                     class="auth-logo">
+
+                <div class="auth-eyebrow">
+                    Tvoj lični fitness prostor
+                </div>
+
+                <h2>Dobro došao!</h2>
+
+                <p class="auth-subtitle">
+                    Prijavi se i nastavi svoj put ka cilju.
+                </p>
+
+
+                <!-- LOGIN FORMULAR -->
+
+                <form id="loginForm" class="auth-form">
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            E-mail adresa
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i data-lucide="mail"
+                               class="input-icon"></i>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Unesi e-mail adresu"
+                                autocomplete="email"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="password">
+                            Lozinka
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i data-lucide="lock-keyhole"
+                               class="input-icon"></i>
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Unesi lozinku"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                id="togglePassword"
+                                class="password-toggle"
+                                aria-label="Prikaži lozinku"
+                                aria-pressed="false"
+                            >
+
+                                <i data-lucide="eye"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="auth-options">
+
+                        <a href="reset-password.html"
+                           class="forgot-link"
+                           id="forgotPassword">
+
+                            Zaboravljena lozinka?
+
+                        </a>
+
+                    </div>
+
+
+                    <div
+                        id="authMessage"
+                        class="auth-message"
+                        role="status"
+                        aria-live="polite"
+                        hidden
+                    ></div>
+
+
+                    <button
+                        type="submit"
+                        id="loginButton"
+                        class="auth-button"
+                    >
+
+                        <span id="buttonText">
+                            Prijavi se
+                        </span>
+
+                        <span
+                            id="buttonSpinner"
+                            class="button-spinner"
+                            hidden
+                        ></span>
+
+                        <i data-lucide="arrow-right"
+                           id="buttonArrow"></i>
+
+                    </button>
+
+                </form>
+
+
+                <div class="auth-notice">
+
+                    Pristup platformi namenjen je
+                    registrovanim klijentima i trenerima.
+
+                    <br>
+
+                    Nemaš nalog? Kontaktiraj svog trenera.
+
+                </div>
+
+            </div>
+
+
+            <a href="../index.html"
+               class="back-to-site">
+
+                <i data-lucide="arrow-left"></i>
+
+                Nazad na sajt
+
+            </a>
+
+
+            <footer class="auth-footer">
+
+                © 2026 RĐ Coaching. Sva prava zadržana.
+
+                <br>
+
+                Dizajn i razvoj:
+                <span>Smart Design Hub</span>
+
+            </footer>
+
+        </section>
+
+    </main>
+
+
+    <!-- IKONICE -->
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+    <script>
+        window.lucide?.createIcons();
+    </script>
+
+
+    <!-- LOGIN LOGIKA -->
+
+    <script type="module" src="js/login.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="sr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#071015">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Administracija | RĐ Coaching</title>
+
+    <link rel="icon"
+          type="image/png"
+          href="../images/favicon-mr.png">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/users.css">
+
+</head>
+
+<body>
+
+    <div id="dashboard" class="dashboard" hidden>
+
+        <div id="sidebarOverlay"
+             class="sidebar-overlay"></div>
+
+        <!-- SIDEBAR -->
+
+        <aside id="sidebar" class="sidebar">
+
+            <div class="sidebar-brand">
+
+                <img src="../images/logo-mr.png"
+                     alt="RĐ Coaching">
+
+                <strong>RĐ COACHING</strong>
+
+                <small>SUPER ADMIN</small>
+
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <div class="nav-label">
+                    Glavni meni
+                </div>
+
+                <button class="nav-item active"
+                        data-section="overview">
+
+                    <i data-lucide="layout-dashboard"></i>
+                    Pregled
+
+                </button>
+
+                <div class="nav-label">
+                    Korisnici
+                </div>
+
+                <button class="nav-item"
+                        data-section="users">
+
+                    <i data-lucide="users"></i>
+                    Svi korisnici
+
+                </button>
+
+                <button class="nav-item"
+                        data-section="trainers">
+
+                    <i data-lucide="dumbbell"></i>
+                    Treneri
+
+                </button>
+
+                <button class="nav-item"
+                        data-section="clients">
+
+                    <i data-lucide="user-round"></i>
+                    Klijenti
+
+                </button>
+
+                <div class="nav-label">
+                    Poslovanje
+                </div>
+
+                <button class="nav-item"
+                        data-section="packages">
+
+                    <i data-lucide="package"></i>
+                    Paketi
+
+                </button>
+
+                <button class="nav-item"
+                        data-section="subscriptions">
+
+                    <i data-lucide="credit-card"></i>
+                    Pretplate
+
+                </button>
+
+                <button class="nav-item"
+                        data-section="payments">
+
+                    <i data-lucide="wallet"></i>
+                    Uplate
+
+                </button>
+
+                <div class="nav-label">
+                    Sistem
+                </div>
+
+                <button class="nav-item"
+                        data-section="notifications">
+
+                    <i data-lucide="bell"></i>
+                    Obaveštenja
+
+                </button>
+
+                <button class="nav-item"
+                        data-section="activity">
+
+                    <i data-lucide="history"></i>
+                    Aktivnosti
+
+                </button>
+
+                <button class="nav-item"
+                        data-section="settings">
+
+                    <i data-lucide="settings"></i>
+                    Podešavanja
+
+                </button>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <button id="logoutButton"
+                        class="nav-item logout-button">
+
+                    <i data-lucide="log-out"></i>
+                    Odjavi se
+
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN -->
+
+        <main class="dashboard-main">
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button id="menuButton"
+                            class="icon-button mobile-menu-button"
+                            aria-label="Otvori meni"
+                            aria-expanded="false"
+                            aria-controls="sidebar">
+
+                        <i data-lucide="menu"></i>
+
+                    </button>
+
+                    <div class="breadcrumb">
+
+                        Administracija /
+
+                        <span id="currentSection">
+                            Pregled
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    <button class="icon-button"
+                            data-open-section="notifications"
+                            aria-label="Obaveštenja">
+
+                        <i data-lucide="bell"></i>
+
+                    </button>
+
+                    <div id="userAvatar"
+                         class="user-avatar">
+
+                        SD
+
+                    </div>
+
+                    <div class="user-info">
+
+                        <strong id="userName"></strong>
+
+                        <small>Super administrator</small>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <div class="dashboard-content">
+
+                <!-- PREGLED -->
+
+                <section id="section-overview"
+                         class="dashboard-section">
+
+                    <div class="welcome-banner">
+
+                        <div class="welcome-label">
+                            RĐ Coaching platforma
+                        </div>
+
+                        <h1 id="welcomeMessage">
+                            Dobro došao!
+                        </h1>
+
+                        <p>
+                            Upravljaj korisnicima, trenerima,
+                            pretplatama i kompletnom platformom.
+                        </p>
+
+                    </div>
+
+
+                    <!-- STATISTIKA -->
+
+                    <div class="stats-grid">
+
+                        <article class="stat-card">
+
+                            <div class="stat-icon">
+                                <i data-lucide="users"></i>
+                            </div>
+
+                            <p>Ukupno korisnika</p>
+
+                            <strong id="totalUsers"
+                                    class="stat-value">—</strong>
+
+                            <small>Registrovani nalozi</small>
+
+                        </article>
+
+                        <article class="stat-card">
+
+                            <div class="stat-icon">
+                                <i data-lucide="dumbbell"></i>
+                            </div>
+
+                            <p>Aktivni treneri</p>
+
+                            <strong id="totalTrainers"
+                                    class="stat-value">—</strong>
+
+                            <small>Aktivni treneri platforme</small>
+
+                        </article>
+
+                        <article class="stat-card">
+
+                            <div class="stat-icon">
+                                <i data-lucide="user-check"></i>
+                            </div>
+
+                            <p>Aktivni klijenti</p>
+
+                            <strong id="totalClients"
+                                    class="stat-value">—</strong>
+
+                            <small>Aktivni korisnički nalozi</small>
+
+                        </article>
+
+                        <article class="stat-card">
+
+                            <div class="stat-icon">
+                                <i data-lucide="credit-card"></i>
+                            </div>
+
+                            <p>Aktivne pretplate</p>
+
+                            <strong id="totalSubscriptions"
+                                    class="stat-value">—</strong>
+
+                            <small>Modul u pripremi</small>
+
+                        </article>
+
+                    </div>
+
+
+                    <div class="admin-grid">
+
+                        <!-- BRZE AKCIJE -->
+
+                        <article class="panel">
+
+                            <div class="panel-header">
+
+                                <div>
+                                    <h2>Brze akcije</h2>
+                                    <p>Pristup važnim modulima.</p>
+                                </div>
+
+                            </div>
+
+                            <div class="quick-actions">
+
+                                <button class="quick-action"
+                                        data-open-section="trainers">
+
+                                    <i data-lucide="user-plus"></i>
+                                    Upravljaj trenerima
+
+                                </button>
+
+                                <button class="quick-action"
+                                        data-open-section="clients">
+
+                                    <i data-lucide="user-round-plus"></i>
+                                    Upravljaj klijentima
+
+                                </button>
+
+                                <button class="quick-action"
+                                        data-open-section="packages">
+
+                                    <i data-lucide="package-plus"></i>
+                                    Paketi treninga
+
+                                </button>
+
+                                <button class="quick-action"
+                                        data-open-section="notifications">
+
+                                    <i data-lucide="bell-plus"></i>
+                                    Obaveštenja
+
+                                </button>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- STATUS SISTEMA -->
+
+                        <article class="panel">
+
+                            <div class="panel-header">
+
+                                <div>
+                                    <h2>Status platforme</h2>
+                                    <p>Trenutna administratorska sesija.</p>
+                                </div>
+
+                            </div>
+
+                            <div class="system-row">
+
+                                <div class="system-label">
+
+                                    <i data-lucide="database"></i>
+                                    Učitavanje profila
+
+                                </div>
+
+                                <span class="status-badge active">
+
+                                    <span class="status-dot"></span>
+                                    Uspešno
+
+                                </span>
+
+                            </div>
+
+                            <div class="system-row">
+
+                                <div class="system-label">
+
+                                    <i data-lucide="shield-check"></i>
+                                    Autentifikacija
+
+                                </div>
+
+                                <span class="status-badge active">
+                                    Aktivna
+                                </span>
+
+                            </div>
+
+                            <div class="system-row">
+
+                                <div class="system-label">
+
+                                    <i data-lucide="user-check"></i>
+                                    Super admin
+
+                                </div>
+
+                                <span class="status-badge active">
+                                    Potvrđen
+                                </span>
+
+                            </div>
+
+                            <div class="system-row">
+
+                                <div class="system-label">
+
+                                    <i data-lucide="code"></i>
+                                    Verzija aplikacije
+
+                                </div>
+
+                                <span id="appVersion">—</span>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+
+                    <article class="panel">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <h2>Poslednje aktivnosti</h2>
+                                <p>Važne promene na platformi.</p>
+                            </div>
+
+                        </div>
+
+                        <div class="empty-state">
+
+                            <i data-lucide="history"></i>
+
+                            <h3>Evidencija aktivnosti</h3>
+
+                            <p>
+                                Istorija promena biće dostupna
+                                nakon povezivanja modula aktivnosti.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+<!-- =========================================
+     UPRAVLJANJE KORISNICIMA
+========================================== -->
+
+<section id="section-users"
+         class="dashboard-section"
+         hidden>
+
+    <div class="section-heading">
+
+        <h1 id="usersPageTitle">
+            Svi korisnici
+        </h1>
+
+        <p>
+            Upravljanje korisničkim nalozima
+            RĐ Coaching platforme.
+        </p>
+
+    </div>
+
+    <div class="stats-grid">
+
+        <article class="stat-card">
+
+            <div class="stat-icon">
+                <i data-lucide="users"></i>
+            </div>
+
+            <p>Ukupno korisnika</p>
+
+            <strong id="usersTotal"
+                    class="stat-value">—</strong>
+
+        </article>
+
+        <article class="stat-card">
+
+            <div class="stat-icon">
+                <i data-lucide="user-check"></i>
+            </div>
+
+            <p>Aktivni korisnici</p>
+
+            <strong id="usersActive"
+                    class="stat-value">—</strong>
+
+        </article>
+
+        <article class="stat-card">
+
+            <div class="stat-icon">
+                <i data-lucide="clock"></i>
+            </div>
+
+            <p>Čekaju aktivaciju</p>
+
+            <strong id="usersPending"
+                    class="stat-value">—</strong>
+
+        </article>
+
+        <article class="stat-card">
+
+            <div class="stat-icon">
+                <i data-lucide="user-x"></i>
+            </div>
+
+            <p>Deaktivirani</p>
+
+            <strong id="usersInactive"
+                    class="stat-value">—</strong>
+
+        </article>
+
+    </div>
+
+    <article class="panel">
+
+        <div class="panel-header">
+
+            <div>
+
+                <h2>Lista korisnika</h2>
+
+                <p>
+                    Pregled i upravljanje nalozima.
+                </p>
+
+            </div>
+<button type="button"
+        id="addUserButton"
+        class="add-user-button">
+
+    <i data-lucide="user-plus"></i>
+
+    <span>Dodaj korisnika</span>
+
+</button>
+            <button id="refreshUsersButton"
+                    class="icon-button"
+                    aria-label="Osveži korisnike"
+                    title="Osveži korisnike">
+
+                <i data-lucide="refresh-cw"></i>
+
+            </button>
+
+        </div>
+
+        <div id="usersMessage"
+             class="users-message"
+             role="status"
+             hidden></div>
+
+        <div class="users-toolbar">
+
+            <div class="users-search">
+
+                <i data-lucide="search"></i>
+
+                <input id="usersSearch"
+                       type="search"
+                       aria-label="Pretraži korisnike"
+                       placeholder="Pretraži ime ili e-mail...">
+
+            </div>
+
+            <select id="usersRoleFilter"
+                    class="users-filter"
+                    aria-label="Korisnička uloga">
+
+                <option value="all">
+                    Sve uloge
+                </option>
+
+                <option value="super_admin">
+                    Super admin
+                </option>
+
+                <option value="trainer">
+                    Treneri
+                </option>
+
+                <option value="client">
+                    Klijenti
+                </option>
+
+            </select>
+
+            <select id="usersStatusFilter"
+                    class="users-filter"
+                    aria-label="Status naloga">
+
+                <option value="all">
+                    Svi statusi
+                </option>
+
+                <option value="active">
+                    Aktivni
+                </option>
+
+                <option value="pending">
+                    Čekaju aktivaciju
+                </option>
+
+                <option value="inactive">
+                    Deaktivirani
+                </option>
+
+                <option value="archived">
+                    Arhivirani
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="users-table-wrapper">
+
+            <table class="users-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Korisnik</th>
+                        <th>Uloga</th>
+                        <th>Status</th>
+                        <th>Registrovan</th>
+                        <th>Akcije</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="usersTableBody"></tbody>
+
+            </table>
+
+        </div>
+
+        <div id="usersEmptyState"
+             class="empty-state"
+             hidden>
+
+            <i data-lucide="users"></i>
+
+            <h3>Nema pronađenih korisnika</h3>
+
+            <p>
+                Pokušaj sa drugim kriterijumima pretrage.
+            </p>
+
+        </div>
+
+        <div id="usersResultInfo"
+             class="users-result-info"></div>
+
+    </article>
+
+</section>
+                <!-- OSTALI MODULI -->
+
+                <section id="section-module"
+                         class="dashboard-section"
+                         hidden>
+
+                    <div class="section-heading">
+
+                        <h1 id="moduleTitle"></h1>
+
+                        <p id="moduleDescription"></p>
+
+                    </div>
+
+                    <article class="panel">
+
+                        <div class="empty-state">
+
+                            <i id="moduleIcon"
+                               data-lucide="construction"></i>
+
+                            <h3>Modul je u pripremi</h3>
+
+                            <p>
+                                Ovaj deo platforme biće
+                                funkcionalan u narednoj fazi razvoja.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+                <p id="dashboardMessage"
+                   role="alert"
+                   hidden></p>
+
+            </div>
+
+
+            <footer class="dashboard-footer">
+
+                © 2026 RĐ Coaching. Sva prava zadržana.
+
+                <br>
+
+                Dizajn i razvoj:
+                <span>Smart Design Hub</span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+    <script type="module" src="js/admin.js"></script>
+<!-- =========================================
+     RĐ COACHING - ADD USER MODAL
+========================================== -->
+
+<dialog id="addUserModal"
+        class="user-modal">
+
+    <div class="user-modal-card">
+
+        <div class="user-modal-header">
+
+            <div class="user-modal-icon">
+                <i data-lucide="user-plus"></i>
+            </div>
+
+            <div class="user-modal-heading">
+
+                <h2>Dodaj korisnika</h2>
+
+                <p>Kreiraj novi RĐ Coaching nalog.</p>
+
+            </div>
+
+            <button type="button"
+                    id="closeUserModal"
+                    class="user-modal-close"
+                    aria-label="Zatvori">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+        <form id="addUserForm">
+
+            <div class="user-form-grid">
+
+                <div class="user-form-field">
+
+                    <label for="newFirstName">Ime</label>
+
+                    <input type="text"
+                           id="newFirstName"
+                           placeholder="Unesi ime"
+                           maxlength="80"
+                           required>
+
+                </div>
+
+                <div class="user-form-field">
+
+                    <label for="newLastName">Prezime</label>
+
+                    <input type="text"
+                           id="newLastName"
+                           placeholder="Unesi prezime"
+                           maxlength="80"
+                           required>
+
+                </div>
+
+            </div>
+
+            <div class="user-form-field">
+
+                <label for="newEmail">E-mail adresa</label>
+
+                <input type="email"
+                       id="newEmail"
+                       placeholder="ime@email.com"
+                       maxlength="254"
+                       required>
+
+            </div>
+
+            <div class="user-form-field">
+
+                <label for="newPhone">
+                    Broj telefona (opciono)
+                </label>
+
+                <input type="tel"
+                       id="newPhone"
+                       placeholder="+381"
+                       maxlength="40">
+
+            </div>
+
+            <div class="user-form-field">
+
+                <label for="newRole">
+                    Korisnička uloga
+                </label>
+
+                <select id="newRole" required>
+
+                    <option value="client">
+                        Klijent
+                    </option>
+
+                    <option value="trainer">
+                        Trener
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="user-modal-info">
+
+                <i data-lucide="info"></i>
+
+                <p>
+                    Korisniku će biti poslata pozivnica
+                    za aktivaciju naloga i postavljanje
+                    lozinke.
+                </p>
+
+            </div>
+
+            <div id="addUserMessage"
+                 class="users-message"
+                 role="status"
+                 hidden>
+            </div>
+
+            <div class="user-modal-actions">
+
+                <button type="button"
+                        id="cancelAddUser"
+                        class="user-modal-cancel">
+
+                    Otkaži
+
+                </button>
+
+                <button type="submit"
+                        id="submitAddUser"
+                        class="user-modal-submit">
+
+                    <i data-lucide="send"></i>
+
+                    <span>Kreiraj i pošalji pozivnicu</span>
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</dialog>
+</body>
+
+</html>
