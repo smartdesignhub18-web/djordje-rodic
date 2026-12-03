@@ -768,99 +768,323 @@
                 </section>
 
 
-                <!-- PROFILE -->
+                
+<!-- PROFILE -->
 
-                <section class="page-section"
-                    id="page-profile">
+<section class="page-section"
+    id="page-profile">
 
-                    <div class="section-intro">
+    <div class="section-intro">
 
-                        <h1>Moj profil</h1>
+        <h1>Moj profil</h1>
 
-                        <p>
-                            Tvoji lični podaci i korisnički nalog.
-                        </p>
+        <p>
+            Upravljaj svojim ličnim podacima
+            i korisničkim nalogom.
+        </p>
+
+    </div>
+
+
+    <!-- PROFILE HEADER -->
+
+    <div class="panel-card profile-card">
+
+        <div class="profile-cover"></div>
+
+        <div class="profile-details">
+
+            <div class="profile-avatar-wrapper">
+
+                <div class="avatar large-avatar"
+                    id="profileAvatar">
+
+                    --
+
+                </div>
+
+                <button type="button"
+                    class="avatar-camera-button"
+                    id="avatarCameraButton"
+                    aria-label="Promeni profilnu fotografiju">
+
+                    <i data-lucide="camera"></i>
+
+                </button>
+
+            </div>
+
+            <h2 id="profileFullName">
+                Korisnik
+            </h2>
+
+            <span class="profile-role">
+                Klijent
+            </span>
+
+            <div class="profile-account-status">
+
+                <span class="status-dot"></span>
+
+                <span id="profileStatus">
+                    Aktivan nalog
+                </span>
+
+            </div>
+
+
+            <!-- AVATAR ACTIONS -->
+
+            <input type="file"
+                id="avatarInput"
+                accept="image/jpeg,image/png,image/webp"
+                hidden>
+
+            <div class="avatar-actions">
+
+                <button type="button"
+                    class="secondary-button"
+                    id="changeAvatarButton">
+
+                    <i data-lucide="camera"></i>
+
+                    Promeni fotografiju
+
+                </button>
+
+                <button type="button"
+                    class="danger-outline-button"
+                    id="removeAvatarButton"
+                    aria-label="Ukloni fotografiju"
+                    hidden>
+
+                    <i data-lucide="trash-2"></i>
+
+                </button>
+
+            </div>
+
+            <p class="avatar-hint">
+
+                JPG, PNG ili WebP.
+                Maksimalna veličina 5 MB.
+
+            </p>
+
+            <div class="avatar-feedback"
+                id="avatarFeedback"
+                role="status"
+                aria-live="polite"
+                hidden>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- PERSONAL INFORMATION -->
+
+    <div class="panel-card profile-edit-card">
+
+        <div class="profile-section-heading">
+
+            <div class="panel-icon">
+
+                <i data-lucide="user-round"></i>
+
+            </div>
+
+            <div>
+
+                <h3>Lični podaci</h3>
+
+                <p>
+                    Izmeni svoje osnovne informacije.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <form id="profileForm">
+
+            <div class="profile-form-grid">
+
+                <div class="profile-form-group">
+
+                    <label for="profileFirstName">
+
+                        Ime
+
+                    </label>
+
+                    <input type="text"
+                        id="profileFirstName"
+                        placeholder="Unesi ime"
+                        autocomplete="given-name"
+                        maxlength="60"
+                        required>
+
+                </div>
+
+
+                <div class="profile-form-group">
+
+                    <label for="profileLastName">
+
+                        Prezime
+
+                    </label>
+
+                    <input type="text"
+                        id="profileLastName"
+                        placeholder="Unesi prezime"
+                        autocomplete="family-name"
+                        maxlength="60"
+                        required>
+
+                </div>
+
+
+                <div class="profile-form-group full-width">
+
+                    <label for="profilePhone">
+
+                        Broj telefona
+
+                    </label>
+
+                    <input type="tel"
+                        id="profilePhone"
+                        placeholder="+381..."
+                        autocomplete="tel"
+                        maxlength="30">
+
+                </div>
+
+
+                <div class="profile-form-group full-width">
+
+                    <label for="profileEmailInput">
+
+                        E-mail adresa
+
+                    </label>
+
+                    <div class="locked-input-wrapper">
+
+                        <input type="email"
+                            id="profileEmailInput"
+                            autocomplete="email"
+                            readonly>
+
+                        <i data-lucide="lock-keyhole"></i>
 
                     </div>
 
-                    <div class="panel-card profile-card">
+                    <small>
 
-                        <div class="profile-cover"></div>
+                        E-mail adresa se ne može
+                        promeniti kroz ovaj formular.
 
-                        <div class="profile-details">
+                    </small>
 
-                            <div class="avatar large-avatar"
-                                id="profileAvatar">
+                </div>
 
-                                --
+            </div>
 
-                            </div>
 
-                            <h2 id="profileFullName">
-                                Korisnik
-                            </h2>
+            <div class="profile-form-feedback"
+                id="profileFormFeedback"
+                role="status"
+                aria-live="polite"
+                hidden>
+            </div>
 
-                            <span class="profile-role">
-                                Klijent
-                            </span>
 
-                            <div class="profile-information">
+            <div class="profile-form-actions">
 
-                                <div class="information-row">
+                <button type="button"
+                    class="secondary-button"
+                    id="cancelProfileButton">
 
-                                    <i data-lucide="user-round"></i>
+                    Otkaži
 
-                                    <div>
+                </button>
 
-                                        <span>Ime i prezime</span>
+                <button type="submit"
+                    class="primary-button"
+                    id="saveProfileButton">
 
-                                        <strong id="profileName">
-                                            —
-                                        </strong>
+                    <i data-lucide="save"></i>
 
-                                    </div>
+                    Sačuvaj izmene
 
-                                </div>
+                </button>
 
-                                <div class="information-row">
+            </div>
 
-                                    <i data-lucide="mail"></i>
+        </form>
 
-                                    <div>
+    </div>
 
-                                        <span>E-mail adresa</span>
 
-                                        <strong id="profileEmail">
-                                            —
-                                        </strong>
+    <!-- ACCOUNT SECURITY -->
 
-                                    </div>
+    <div class="panel-card profile-edit-card">
 
-                                </div>
+        <div class="profile-section-heading">
 
-                                <div class="information-row">
+            <div class="panel-icon">
 
-                                    <i data-lucide="shield-check"></i>
+                <i data-lucide="shield-check"></i>
 
-                                    <div>
+            </div>
 
-                                        <span>Status naloga</span>
+            <div>
 
-                                        <strong id="profileStatus">
-                                            —
-                                        </strong>
+                <h3>Bezbednost naloga</h3>
 
-                                    </div>
+                <p>
+                    Upravljaj bezbednošću svog naloga.
+                </p>
 
-                                </div>
+            </div>
 
-                            </div>
+        </div>
 
-                        </div>
 
-                    </div>
+        <button type="button"
+            class="profile-security-button"
+            id="changePasswordButton"
+            disabled>
 
-                </section>
+            <div class="security-button-icon">
+
+                <i data-lucide="key-round"></i>
+
+            </div>
+
+            <div class="security-button-text">
+
+                <strong>Promeni lozinku</strong>
+
+                <span>
+                    Funkcionalnost uskoro dostupna
+                </span>
+
+            </div>
+
+            <i data-lucide="chevron-right"></i>
+
+        </button>
+
+    </div>
+
+</section>
+
 
 
                 <!-- SETTINGS -->

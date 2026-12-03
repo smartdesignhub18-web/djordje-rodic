@@ -6,6 +6,14 @@
 
 import { supabase } from "./supabase.js";
 
+import {
+
+    initializeClientProfile,
+
+    refreshClientProfile
+
+} from "./client-profile.js";
+
 
 // =============================================
 // GLOBAL STATE
@@ -371,76 +379,13 @@ async function checkAccess() {
 
 
 // =============================================
-// USER INITIALS
-// =============================================
-
-function getInitials(firstName, lastName) {
-
-    const first =
-
-        firstName?.trim().charAt(0) || "";
-
-    const last =
-
-        lastName?.trim().charAt(0) || "";
-
-
-    return (
-
-        `${first}${last}`.toUpperCase()
-
-        || "K"
-
-    );
-
-}
-
-
-// =============================================
-// USER AVATARS
-// =============================================
-
-function renderAvatars() {
-
-    const initials = getInitials(
-
-        currentProfile.first_name,
-
-        currentProfile.last_name
-
-    );
-
-
-    const avatarIds = [
-
-        "sidebarAvatar",
-
-        "headerAvatar",
-
-        "profileAvatar"
-
-    ];
-
-
-    avatarIds.forEach(id => {
-
-        const avatar =
-            document.getElementById(id);
-
-        if (!avatar) return;
-
-        avatar.textContent = initials;
-
-    });
-
-}
-
-
-// =============================================
 // RENDER USER INFORMATION
 // =============================================
 
 function renderUserInformation() {
+
+    if (!currentProfile) return;
+
 
     const firstName =
 
@@ -490,32 +435,11 @@ function renderUserInformation() {
 
     setText(
 
-        "profileName",
-
-        fullName
-
-    );
-
-
-    setText(
-
-        "profileEmail",
-
-        currentUser.email || "—"
-
-    );
-
-
-    setText(
-
         "profileStatus",
 
         "Aktivan nalog"
 
     );
-
-
-    renderAvatars();
 
 }
 
@@ -1101,6 +1025,17 @@ async function recheckAccountStatus() {
 
             renderUserInformation();
 
+
+            // Osvezavanje korisnickog profila
+
+            await refreshClientProfile(
+
+                currentUser,
+
+                currentProfile
+
+            );
+
         }
 
 
@@ -1271,6 +1206,32 @@ async function initializePortal() {
         // Ucitavanje podataka korisnika
 
         renderUserInformation();
+
+
+        // Inicijalizacija korisnickog profila
+
+        await initializeClientProfile({
+
+            currentUser,
+
+            currentProfile,
+
+            onUpdate: updatedProfile => {
+
+                currentProfile = {
+
+                    ...currentProfile,
+
+                    ...updatedProfile
+
+                };
+
+
+                renderUserInformation();
+
+            }
+
+        });
 
 
         // Prikaz trenutnog datuma
