@@ -2436,3 +2436,591 @@ svg {
     }
 
 }
+
+/* =============================================
+   CHANGE PASSWORD MODAL
+   RĐ Coaching - Smart Design Hub
+============================================= */
+
+.password-modal-overlay {
+    position: fixed;
+    inset: 0;
+
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+
+    background: rgba(3, 10, 15, 0.8);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    animation: passwordOverlayIn 0.2s ease;
+}
+
+body.password-modal-open {
+    overflow: hidden;
+}
+
+
+/* =============================================
+   MODAL CONTAINER
+============================================= */
+
+.password-modal {
+    width: 100%;
+    max-width: 500px;
+
+    max-height: calc(100dvh - 48px);
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    padding: 28px;
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+    border-radius: 22px;
+
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4);
+
+    animation: passwordModalIn 0.25s ease;
+}
+
+.password-modal::-webkit-scrollbar {
+    width: 5px;
+}
+
+.password-modal::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 10px;
+}
+
+
+/* =============================================
+   MODAL HEADER
+============================================= */
+
+.password-modal-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding-bottom: 22px;
+    margin-bottom: 24px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.password-modal-icon {
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    color: var(--primary);
+    background: var(--primary-soft);
+
+    border: 1px solid rgba(32, 220, 204, 0.15);
+    border-radius: 14px;
+}
+
+.password-modal-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.password-modal-heading {
+    flex: 1;
+    min-width: 0;
+}
+
+.password-modal-heading h2 {
+    color: var(--text);
+
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.password-modal-heading p {
+    color: var(--muted);
+
+    font-size: 12px;
+
+    margin-top: 4px;
+}
+
+
+/* =============================================
+   CLOSE BUTTON
+============================================= */
+
+.password-modal-close {
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    color: var(--muted);
+    background: transparent;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    transition: var(--transition);
+}
+
+.password-modal-close svg {
+    width: 20px;
+    height: 20px;
+}
+
+.password-modal-close:hover {
+    color: var(--text);
+
+    background: var(--card-hover);
+    border-color: var(--border);
+}
+
+
+/* =============================================
+   PASSWORD FORM
+============================================= */
+
+#changePasswordForm {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.password-input-wrapper {
+    position: relative;
+
+    width: 100%;
+}
+
+.password-input-wrapper input {
+    width: 100%;
+    min-height: 50px;
+
+    padding: 13px 48px 13px 15px;
+
+    background: var(--input);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 11px;
+
+    outline: none;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: var(--transition);
+}
+
+.password-input-wrapper input:focus {
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 3px rgba(32, 220, 204, 0.08);
+}
+
+.password-input-wrapper input::placeholder {
+    color: #59717b;
+
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.password-input-wrapper input.is-valid {
+    border-color: var(--success);
+}
+
+.password-input-wrapper input.is-invalid {
+    border-color: var(--danger);
+}
+
+.password-input-wrapper input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* =============================================
+   SHOW / HIDE PASSWORD
+============================================= */
+
+.password-toggle {
+    position: absolute;
+
+    right: 7px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    color: var(--muted);
+
+    border: none;
+    border-radius: 8px;
+
+    transition: var(--transition);
+}
+
+.password-toggle svg {
+    width: 18px;
+    height: 18px;
+}
+
+.password-toggle:hover {
+    color: var(--primary);
+    background: var(--primary-soft);
+}
+
+.password-toggle:focus-visible,
+.password-modal-close:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+
+/* =============================================
+   PASSWORD REQUIREMENTS
+============================================= */
+
+.password-requirements {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+
+    padding: 17px;
+
+    background: var(--input);
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.password-requirements h4 {
+    color: var(--text);
+
+    font-size: 12px;
+    font-weight: 800;
+
+    margin-bottom: 4px;
+}
+
+.password-requirement {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: var(--transition);
+}
+
+.password-requirement svg {
+    width: 15px;
+    height: 15px;
+
+    flex-shrink: 0;
+
+    stroke-width: 1.8;
+}
+
+.password-requirement.valid {
+    color: var(--success);
+}
+
+.password-requirement.valid svg {
+    stroke-width: 2.2;
+}
+
+.password-requirement.invalid {
+    color: var(--danger);
+}
+
+
+/* =============================================
+   PASSWORD FEEDBACK
+============================================= */
+
+#passwordFeedback {
+    margin-top: 0;
+}
+
+
+/* =============================================
+   MODAL ACTIONS
+============================================= */
+
+.password-modal-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid var(--border);
+}
+
+.password-modal-actions .secondary-button {
+    min-width: 100px;
+    min-height: 48px;
+
+    color: var(--muted);
+    background: transparent;
+
+    border-color: var(--border);
+}
+
+.password-modal-actions .secondary-button:hover {
+    color: var(--text);
+    background: var(--card-hover);
+}
+
+.password-modal-actions .primary-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    flex: 1;
+
+    width: auto;
+    min-width: 0;
+    min-height: 48px;
+}
+
+.password-modal-actions .primary-button svg {
+    width: 17px;
+    height: 17px;
+}
+
+.password-modal-actions .primary-button:disabled {
+    opacity: 0.4;
+
+    cursor: not-allowed;
+
+    transform: none;
+    box-shadow: none;
+}
+
+.password-modal button:disabled {
+    cursor: not-allowed;
+}
+
+
+/* =============================================
+   ANIMATIONS
+============================================= */
+
+@keyframes passwordOverlayIn {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+@keyframes passwordModalIn {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(15px)
+            scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+
+}
+
+
+/* =============================================
+   MOBILE PASSWORD MODAL
+============================================= */
+
+@media (max-width: 600px) {
+
+    .password-modal-overlay {
+        padding: 14px;
+
+        padding-top:
+            max(14px, env(safe-area-inset-top));
+
+        padding-bottom:
+            max(14px, env(safe-area-inset-bottom));
+    }
+
+    .password-modal {
+        max-width: 100%;
+
+        max-height: calc(
+            100dvh
+            - max(14px, env(safe-area-inset-top))
+            - max(14px, env(safe-area-inset-bottom))
+        );
+
+        padding: 20px;
+
+        border-radius: 18px;
+    }
+
+    .password-modal-header {
+        gap: 11px;
+
+        padding-bottom: 18px;
+        margin-bottom: 20px;
+    }
+
+    .password-modal-icon {
+        width: 43px;
+        height: 43px;
+
+        border-radius: 11px;
+    }
+
+    .password-modal-icon svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    .password-modal-heading h2 {
+        font-size: 17px;
+    }
+
+    .password-modal-heading p {
+        font-size: 11px;
+    }
+
+    #changePasswordForm {
+        gap: 17px;
+    }
+
+    .password-input-wrapper input {
+        min-height: 48px;
+
+        font-size: 16px;
+
+        padding-left: 13px;
+    }
+
+    .password-requirements {
+        gap: 10px;
+
+        padding: 14px;
+    }
+
+    .password-requirement {
+        font-size: 11px;
+    }
+
+    .password-modal-actions {
+        gap: 10px;
+
+        padding-top: 17px;
+    }
+
+    .password-modal-actions .secondary-button {
+        min-width: 80px;
+
+        padding: 12px;
+    }
+
+    .password-modal-actions .primary-button {
+        padding: 12px;
+
+        font-size: 12px;
+    }
+
+}
+
+
+/* =============================================
+   SMALL MOBILE SCREENS
+============================================= */
+
+@media (max-width: 360px) {
+
+    .password-modal-overlay {
+        padding: 8px;
+    }
+
+    .password-modal {
+        padding: 16px;
+
+        max-height: calc(100dvh - 16px);
+    }
+
+    .password-modal-heading h2 {
+        font-size: 15px;
+    }
+
+    .password-modal-heading p {
+        font-size: 10px;
+    }
+
+    .password-modal-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+}
+
+
+/* =============================================
+   REDUCED MOTION
+============================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .password-modal-overlay,
+    .password-modal {
+        animation: none;
+    }
+
+    .password-requirement,
+    .password-toggle,
+    .password-modal-close {
+        transition: none;
+    }
+
+}

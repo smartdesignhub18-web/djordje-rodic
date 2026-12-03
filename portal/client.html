@@ -1056,30 +1056,31 @@
         </div>
 
 
-        <button type="button"
-            class="profile-security-button"
-            id="changePasswordButton"
-            disabled>
+       
+<button type="button"
+    class="profile-security-button"
+    id="changePasswordButton">
 
-            <div class="security-button-icon">
+    <div class="security-button-icon">
 
-                <i data-lucide="key-round"></i>
+        <i data-lucide="key-round"></i>
 
-            </div>
+    </div>
 
-            <div class="security-button-text">
+    <div class="security-button-text">
 
-                <strong>Promeni lozinku</strong>
+        <strong>Promeni lozinku</strong>
 
-                <span>
-                    Funkcionalnost uskoro dostupna
-                </span>
+        <span>
+            Ažuriraj lozinku svog korisničkog naloga
+        </span>
 
-            </div>
+    </div>
 
-            <i data-lucide="chevron-right"></i>
+    <i data-lucide="chevron-right"></i>
 
-        </button>
+</button>
+
 
     </div>
 
@@ -1205,6 +1206,275 @@
 
 
     <!-- JAVASCRIPT -->
+
+<!-- =========================================
+     CHANGE PASSWORD MODAL
+========================================= -->
+
+<div class="password-modal-overlay"
+    id="passwordModal"
+    hidden>
+
+    <div class="password-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="passwordModalTitle">
+
+        <!-- MODAL HEADER -->
+
+        <div class="password-modal-header">
+
+            <div class="password-modal-icon">
+
+                <i data-lucide="shield-check"></i>
+
+            </div>
+
+            <div class="password-modal-heading">
+
+                <h2 id="passwordModalTitle">
+                    Promena lozinke
+                </h2>
+
+                <p>
+                    Zaštiti svoj korisnički nalog.
+                </p>
+
+            </div>
+
+            <button type="button"
+                class="password-modal-close"
+                id="closePasswordModal"
+                aria-label="Zatvori">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+
+        <!-- PASSWORD FORM -->
+
+        <form id="changePasswordForm">
+
+            <!-- CURRENT PASSWORD -->
+
+            <div class="profile-form-group">
+
+                <label for="currentPassword">
+
+                    Trenutna lozinka
+
+                </label>
+
+                <div class="password-input-wrapper">
+
+                    <input type="password"
+                        id="currentPassword"
+                        placeholder="Unesi trenutnu lozinku"
+                        autocomplete="current-password"
+                        required>
+
+                    <button type="button"
+                        class="password-toggle"
+                        data-password-target="currentPassword"
+                        aria-label="Prikaži lozinku">
+
+                        <i data-lucide="eye"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- NEW PASSWORD -->
+
+            <div class="profile-form-group">
+
+                <label for="newPassword">
+
+                    Nova lozinka
+
+                </label>
+
+                <div class="password-input-wrapper">
+
+                    <input type="password"
+                        id="newPassword"
+                        placeholder="Unesi novu lozinku"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required>
+
+                    <button type="button"
+                        class="password-toggle"
+                        data-password-target="newPassword"
+                        aria-label="Prikaži lozinku">
+
+                        <i data-lucide="eye"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- CONFIRM PASSWORD -->
+
+            <div class="profile-form-group">
+
+                <label for="confirmNewPassword">
+
+                    Potvrdi novu lozinku
+
+                </label>
+
+                <div class="password-input-wrapper">
+
+                    <input type="password"
+                        id="confirmNewPassword"
+                        placeholder="Ponovi novu lozinku"
+                        autocomplete="new-password"
+                        required>
+
+                    <button type="button"
+                        class="password-toggle"
+                        data-password-target="confirmNewPassword"
+                        aria-label="Prikaži lozinku">
+
+                        <i data-lucide="eye"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- PASSWORD REQUIREMENTS -->
+
+            <div class="password-requirements">
+
+                <h4>
+
+                    Nova lozinka mora sadržati:
+
+                </h4>
+
+                <div class="password-requirement"
+                    id="passwordRuleLength">
+
+                    <i data-lucide="circle"></i>
+
+                    <span>
+                        Najmanje 8 karaktera
+                    </span>
+
+                </div>
+
+                <div class="password-requirement"
+                    id="passwordRuleUppercase">
+
+                    <i data-lucide="circle"></i>
+
+                    <span>
+                        Najmanje jedno veliko slovo
+                    </span>
+
+                </div>
+
+                <div class="password-requirement"
+                    id="passwordRuleLowercase">
+
+                    <i data-lucide="circle"></i>
+
+                    <span>
+                        Najmanje jedno malo slovo
+                    </span>
+
+                </div>
+
+                <div class="password-requirement"
+                    id="passwordRuleNumber">
+
+                    <i data-lucide="circle"></i>
+
+                    <span>
+                        Najmanje jedan broj
+                    </span>
+
+                </div>
+
+                <div class="password-requirement"
+                    id="passwordRuleSpecial">
+
+                    <i data-lucide="circle"></i>
+
+                    <span>
+                        Najmanje jedan specijalni znak
+                    </span>
+
+                </div>
+
+                <div class="password-requirement"
+                    id="passwordRuleMatch">
+
+                    <i data-lucide="circle"></i>
+
+                    <span>
+                        Lozinke se podudaraju
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- FEEDBACK -->
+
+            <div class="profile-form-feedback"
+                id="passwordFeedback"
+                role="status"
+                aria-live="polite"
+                hidden>
+
+            </div>
+
+
+            <!-- FORM ACTIONS -->
+
+            <div class="password-modal-actions">
+
+                <button type="button"
+                    class="secondary-button"
+                    id="cancelPasswordButton">
+
+                    Otkaži
+
+                </button>
+
+                <button type="submit"
+                    class="primary-button"
+                    id="savePasswordButton"
+                    disabled>
+
+                    <i data-lucide="lock-keyhole"></i>
+
+                    Promeni lozinku
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
 
     <script type="module" src="js/client.js"></script>
 

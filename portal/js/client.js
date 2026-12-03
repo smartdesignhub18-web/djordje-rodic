@@ -14,6 +14,11 @@ import {
 
 } from "./client-profile.js";
 
+import {
+
+    initializeClientPassword
+
+} from "./client-password.js";
 
 // =============================================
 // GLOBAL STATE
@@ -1233,7 +1238,9 @@ async function initializePortal() {
 
         });
 
+// Inicijalizacija promene lozinke
 
+initializeClientPassword();
         // Prikaz trenutnog datuma
 
         renderCurrentDate();
