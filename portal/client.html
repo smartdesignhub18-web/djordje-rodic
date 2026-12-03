@@ -1,0 +1,989 @@
+
+<!DOCTYPE html>
+<html lang="sr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <meta name="theme-color" content="#0b161d">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Moj portal | RĐ Coaching</title>
+
+    <link rel="icon" href="../images/logo-mr.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+        href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/client.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body>
+
+    <!-- LOADING -->
+
+    <div class="loading-screen" id="loadingScreen">
+
+        <img src="../images/logo-mr.png"
+            alt="RĐ Coaching">
+
+        <div class="loading-spinner"></div>
+
+        <p>Učitavanje tvog portala...</p>
+
+    </div>
+
+
+    <!-- PORTAL -->
+
+    <div class="app-layout" id="appLayout" hidden>
+
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <a href="client.html" class="sidebar-brand">
+
+                <img src="../images/logo-mr.png"
+                    alt="RĐ Coaching">
+
+            </a>
+
+            <div class="sidebar-label">
+                MOJ PORTAL
+            </div>
+
+            <nav class="sidebar-navigation">
+
+                <button class="nav-item active"
+                    data-page="dashboard">
+
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Početna</span>
+
+                </button>
+
+                <button class="nav-item"
+                    data-page="training">
+
+                    <i data-lucide="dumbbell"></i>
+                    <span>Plan treninga</span>
+
+                </button>
+
+                <button class="nav-item"
+                    data-page="nutrition">
+
+                    <i data-lucide="utensils"></i>
+                    <span>Plan ishrane</span>
+
+                </button>
+
+                <button class="nav-item"
+                    data-page="progress">
+
+                    <i data-lucide="chart-no-axes-combined"></i>
+                    <span>Moj napredak</span>
+
+                </button>
+
+                <button class="nav-item"
+                    data-page="calendar">
+
+                    <i data-lucide="calendar-days"></i>
+                    <span>Kalendar</span>
+
+                </button>
+
+                <button class="nav-item"
+                    data-page="messages">
+
+                    <i data-lucide="message-circle"></i>
+                    <span>Poruke</span>
+
+                </button>
+
+            </nav>
+
+
+            <div class="sidebar-label">
+                MOJ NALOG
+            </div>
+
+            <nav class="sidebar-navigation">
+
+                <button class="nav-item"
+                    data-page="subscription">
+
+                    <i data-lucide="wallet"></i>
+                    <span>Moja pretplata</span>
+
+                </button>
+
+                <button class="nav-item"
+                    data-page="profile">
+
+                    <i data-lucide="user-round"></i>
+                    <span>Moj profil</span>
+
+                </button>
+
+                <button class="nav-item"
+                    data-page="settings">
+
+                    <i data-lucide="settings"></i>
+                    <span>Podešavanja</span>
+
+                </button>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-user">
+
+                    <div class="avatar"
+                        id="sidebarAvatar">
+
+                        --
+
+                    </div>
+
+                    <div class="sidebar-user-info">
+
+                        <strong id="sidebarName">
+                            Korisnik
+                        </strong>
+
+                        <span>Klijent</span>
+
+                    </div>
+
+                </div>
+
+                <button class="logout-button"
+                    id="logoutButton">
+
+                    <i data-lucide="log-out"></i>
+                    <span>Odjavi se</span>
+
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN -->
+
+        <main class="main-area">
+
+
+            <!-- HEADER -->
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button class="icon-button mobile-menu-button"
+                        id="menuButton"
+                        aria-label="Otvori meni">
+
+                        <i data-lucide="menu"></i>
+
+                    </button>
+
+                    <img class="mobile-logo"
+                        src="../images/logo-mr.png"
+                        alt="RĐ Coaching">
+
+                    <div class="page-heading">
+
+                        <span>RĐ COACHING PORTAL</span>
+
+                        <h2 id="pageTitle">
+                            Početna
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    <button class="icon-button"
+                        data-page="notifications"
+                        aria-label="Obaveštenja">
+
+                        <i data-lucide="bell"></i>
+
+                    </button>
+
+                    <button class="header-profile"
+                        data-page="profile"
+                        aria-label="Moj profil">
+
+                        <div class="avatar"
+                            id="headerAvatar">
+
+                            --
+
+                        </div>
+
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- PAGE CONTENT -->
+
+            <div class="main-content">
+
+
+                <!-- DASHBOARD -->
+
+                <section class="page-section active"
+                    id="page-dashboard">
+
+
+                    <!-- WELCOME -->
+
+                    <div class="welcome-card">
+
+                        <div class="welcome-content">
+
+                            <div class="eyebrow">
+
+                                <span class="status-dot"></span>
+
+                                TVOJ FITNESS PORTAL
+
+                            </div>
+
+                            <h1>
+
+                                Dobro došao,
+
+                                <span id="welcomeName">
+                                    korisniče
+                                </span>!
+
+                            </h1>
+
+                            <p>
+                                Svaki dan je nova prilika da
+                                postaneš bolja verzija sebe.
+                            </p>
+
+                            <div class="welcome-date">
+
+                                <i data-lucide="calendar-days"></i>
+
+                                <span id="currentDate"></span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="welcome-decoration">
+
+                            <i data-lucide="dumbbell"></i>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- STATISTICS -->
+
+                    <div class="section-heading">
+
+                        <h2>Moj pregled</h2>
+
+                        <span>Tvoj napredak na jednom mestu</span>
+
+                    </div>
+
+                    <div class="stats-grid">
+
+                        <article class="stat-card">
+
+                            <div class="stat-icon">
+
+                                <i data-lucide="dumbbell"></i>
+
+                            </div>
+
+                            <span>Završeni treninzi</span>
+
+                            <strong id="completedWorkouts">
+                                —
+                            </strong>
+
+                            <small>Ukupno</small>
+
+                        </article>
+
+                        <article class="stat-card">
+
+                            <div class="stat-icon">
+
+                                <i data-lucide="scale"></i>
+
+                            </div>
+
+                            <span>Trenutna težina</span>
+
+                            <strong id="currentWeight">
+                                —
+                            </strong>
+
+                            <small>Poslednje merenje</small>
+
+                        </article>
+
+                        <article class="stat-card">
+
+                            <div class="stat-icon">
+
+                                <i data-lucide="target"></i>
+
+                            </div>
+
+                            <span>Moj cilj</span>
+
+                            <strong id="targetWeight">
+                                —
+                            </strong>
+
+                            <small>Ciljna težina</small>
+
+                        </article>
+
+                        <article class="stat-card">
+
+                            <div class="stat-icon">
+
+                                <i data-lucide="flame"></i>
+
+                            </div>
+
+                            <span>Dnevne kalorije</span>
+
+                            <strong id="dailyCalories">
+                                —
+                            </strong>
+
+                            <small>Plan ishrane</small>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- PLANS -->
+
+                    <div class="dashboard-grid">
+
+                        <article class="panel-card">
+
+                            <div class="panel-heading">
+
+                                <div class="panel-icon">
+
+                                    <i data-lucide="dumbbell"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <h3>Sledeći trening</h3>
+
+                                    <span>Tvoj plan treninga</span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="empty-content">
+
+                                <i data-lucide="clipboard-list"></i>
+
+                                <h4>Još nema treninga</h4>
+
+                                <p>
+                                    Tvoj trener će uskoro
+                                    pripremiti personalizovani
+                                    plan treninga.
+                                </p>
+
+                            </div>
+
+                            <button class="primary-button"
+                                data-page="training">
+
+                                Pogledaj plan treninga
+
+                                <i data-lucide="arrow-right"></i>
+
+                            </button>
+
+                        </article>
+
+
+                        <article class="panel-card">
+
+                            <div class="panel-heading">
+
+                                <div class="panel-icon">
+
+                                    <i data-lucide="utensils"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <h3>Plan ishrane</h3>
+
+                                    <span>Tvoja dnevna ishrana</span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="empty-content">
+
+                                <i data-lucide="salad"></i>
+
+                                <h4>Još nema plana ishrane</h4>
+
+                                <p>
+                                    Kada trener pripremi tvoj
+                                    plan ishrane, biće dostupan
+                                    na ovom mestu.
+                                </p>
+
+                            </div>
+
+                            <button class="primary-button"
+                                data-page="nutrition">
+
+                                Pogledaj plan ishrane
+
+                                <i data-lucide="arrow-right"></i>
+
+                            </button>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- QUICK ACTIONS -->
+
+                    <div class="section-heading">
+
+                        <h2>Brzi pristup</h2>
+
+                    </div>
+
+                    <div class="quick-actions">
+
+                        <button class="quick-card"
+                            data-page="progress">
+
+                            <i data-lucide="chart-no-axes-combined"></i>
+
+                            <strong>Moj napredak</strong>
+
+                            <span>Rezultati i merenja</span>
+
+                        </button>
+
+                        <button class="quick-card"
+                            data-page="messages">
+
+                            <i data-lucide="message-circle"></i>
+
+                            <strong>Moj trener</strong>
+
+                            <span>Privatne poruke</span>
+
+                        </button>
+
+                        <button class="quick-card"
+                            data-page="calendar">
+
+                            <i data-lucide="calendar-days"></i>
+
+                            <strong>Kalendar</strong>
+
+                            <span>Raspored treninga</span>
+
+                        </button>
+
+                        <button class="quick-card"
+                            data-page="subscription">
+
+                            <i data-lucide="wallet"></i>
+
+                            <strong>Pretplata</strong>
+
+                            <span>Moje članstvo</span>
+
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- TRAINING -->
+
+                <section class="page-section"
+                    id="page-training">
+
+                    <div class="section-intro">
+
+                        <h1>Plan treninga</h1>
+
+                        <p>
+                            Tvoj personalizovani program vežbanja.
+                        </p>
+
+                    </div>
+
+                    <div class="panel-card placeholder-card">
+
+                        <i data-lucide="dumbbell"></i>
+
+                        <h2>Još nema dodeljenog plana</h2>
+
+                        <p>
+                            Tvoj plan treninga biće dostupan
+                            kada ga trener pripremi.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- NUTRITION -->
+
+                <section class="page-section"
+                    id="page-nutrition">
+
+                    <div class="section-intro">
+
+                        <h1>Plan ishrane</h1>
+
+                        <p>
+                            Obroci, kalorije i preporuke za ishranu.
+                        </p>
+
+                    </div>
+
+                    <div class="panel-card placeholder-card">
+
+                        <i data-lucide="utensils"></i>
+
+                        <h2>Još nema dodeljenog plana</h2>
+
+                        <p>
+                            Ovde ćeš moći da pratiš svoj
+                            personalizovani plan ishrane.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- PROGRESS -->
+
+                <section class="page-section"
+                    id="page-progress">
+
+                    <div class="section-intro">
+
+                        <h1>Moj napredak</h1>
+
+                        <p>
+                            Prati svoje rezultate i promene.
+                        </p>
+
+                    </div>
+
+                    <div class="panel-card placeholder-card">
+
+                        <i data-lucide="chart-no-axes-combined"></i>
+
+                        <h2>Praćenje napretka</h2>
+
+                        <p>
+                            Funkcionalnost će uskoro biti dostupna.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- CALENDAR -->
+
+                <section class="page-section"
+                    id="page-calendar">
+
+                    <div class="section-intro">
+
+                        <h1>Kalendar</h1>
+
+                        <p>
+                            Pregled rasporeda treninga i aktivnosti.
+                        </p>
+
+                    </div>
+
+                    <div class="panel-card placeholder-card">
+
+                        <i data-lucide="calendar-days"></i>
+
+                        <h2>Raspored aktivnosti</h2>
+
+                        <p>
+                            Funkcionalnost će uskoro biti dostupna.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- MESSAGES -->
+
+                <section class="page-section"
+                    id="page-messages">
+
+                    <div class="section-intro">
+
+                        <h1>Poruke</h1>
+
+                        <p>
+                            Privatna komunikacija sa trenerom.
+                        </p>
+
+                    </div>
+
+                    <div class="panel-card placeholder-card">
+
+                        <i data-lucide="message-circle"></i>
+
+                        <h2>Razgovor sa trenerom</h2>
+
+                        <p>
+                            Privatni chat će uskoro biti dostupan.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- SUBSCRIPTION -->
+
+                <section class="page-section"
+                    id="page-subscription">
+
+                    <div class="section-intro">
+
+                        <h1>Moja pretplata</h1>
+
+                        <p>
+                            Informacije o tvom članstvu.
+                        </p>
+
+                    </div>
+
+                    <div class="panel-card placeholder-card">
+
+                        <i data-lucide="wallet"></i>
+
+                        <h2>Pregled članstva</h2>
+
+                        <p>
+                            Podaci o pretplati još nisu dostupni.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- NOTIFICATIONS -->
+
+                <section class="page-section"
+                    id="page-notifications">
+
+                    <div class="section-intro">
+
+                        <h1>Obaveštenja</h1>
+
+                        <p>
+                            Važne informacije na jednom mestu.
+                        </p>
+
+                    </div>
+
+                    <div class="panel-card placeholder-card">
+
+                        <i data-lucide="bell"></i>
+
+                        <h2>Obaveštenja</h2>
+
+                        <p>
+                            Sistem obaveštenja će uskoro
+                            biti dostupan.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- PROFILE -->
+
+                <section class="page-section"
+                    id="page-profile">
+
+                    <div class="section-intro">
+
+                        <h1>Moj profil</h1>
+
+                        <p>
+                            Tvoji lični podaci i korisnički nalog.
+                        </p>
+
+                    </div>
+
+                    <div class="panel-card profile-card">
+
+                        <div class="profile-cover"></div>
+
+                        <div class="profile-details">
+
+                            <div class="avatar large-avatar"
+                                id="profileAvatar">
+
+                                --
+
+                            </div>
+
+                            <h2 id="profileFullName">
+                                Korisnik
+                            </h2>
+
+                            <span class="profile-role">
+                                Klijent
+                            </span>
+
+                            <div class="profile-information">
+
+                                <div class="information-row">
+
+                                    <i data-lucide="user-round"></i>
+
+                                    <div>
+
+                                        <span>Ime i prezime</span>
+
+                                        <strong id="profileName">
+                                            —
+                                        </strong>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="information-row">
+
+                                    <i data-lucide="mail"></i>
+
+                                    <div>
+
+                                        <span>E-mail adresa</span>
+
+                                        <strong id="profileEmail">
+                                            —
+                                        </strong>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="information-row">
+
+                                    <i data-lucide="shield-check"></i>
+
+                                    <div>
+
+                                        <span>Status naloga</span>
+
+                                        <strong id="profileStatus">
+                                            —
+                                        </strong>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- SETTINGS -->
+
+                <section class="page-section"
+                    id="page-settings">
+
+                    <div class="section-intro">
+
+                        <h1>Podešavanja</h1>
+
+                        <p>
+                            Upravljanje korisničkim nalogom.
+                        </p>
+
+                    </div>
+
+                    <div class="panel-card">
+
+                        <button class="settings-item"
+                            id="settingsLogoutButton">
+
+                            <i data-lucide="log-out"></i>
+
+                            <span>Odjavi se sa portala</span>
+
+                            <i data-lucide="chevron-right"></i>
+
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- FOOTER -->
+
+                <footer class="portal-footer">
+
+                    <p>
+                        © 2026 RĐ Coaching.
+                        Sva prava zadržana.
+                    </p>
+
+                    <p>
+                        Sajt dizajnirao i razvio
+                        <span>Smart Design Hub</span>
+                    </p>
+
+                </footer>
+
+            </div>
+
+        </main>
+
+
+        <!-- MOBILE NAVIGATION -->
+
+        <nav class="mobile-navigation">
+
+            <button class="mobile-nav-item active"
+                data-page="dashboard">
+
+                <i data-lucide="house"></i>
+                <span>Početna</span>
+
+            </button>
+
+            <button class="mobile-nav-item"
+                data-page="training">
+
+                <i data-lucide="dumbbell"></i>
+                <span>Trening</span>
+
+            </button>
+
+            <button class="mobile-nav-item"
+                data-page="nutrition">
+
+                <i data-lucide="utensils"></i>
+                <span>Ishrana</span>
+
+            </button>
+
+            <button class="mobile-nav-item"
+                data-page="messages">
+
+                <i data-lucide="message-circle"></i>
+                <span>Poruke</span>
+
+            </button>
+
+            <button class="mobile-nav-item"
+                data-page="profile">
+
+                <i data-lucide="user-round"></i>
+                <span>Profil</span>
+
+            </button>
+
+        </nav>
+
+
+        <!-- SIDEBAR OVERLAY -->
+
+        <div class="sidebar-overlay"
+            id="sidebarOverlay"></div>
+
+    </div>
+
+
+    <!-- TOAST -->
+
+    <div class="toast-container"
+        id="toastContainer"
+        role="status"
+        aria-live="polite"></div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script type="module" src="js/client.js"></script>
+
+</body>
+
+</html>
