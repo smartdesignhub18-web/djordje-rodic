@@ -1,0 +1,2294 @@
+
+<!DOCTYPE html>
+<html lang="sr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#0b161d">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Trenerski panel | RĐ Coaching</title>
+
+    <link rel="icon"
+        type="image/png"
+        href="../images/logo-mr.png">
+
+    <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/client.css">
+
+    <link rel="stylesheet" href="css/trainer.css">
+
+    <script src="https://unpkg.com/lucide@0.468.0"></script>
+
+</head>
+
+<body>
+
+    <!-- =========================================
+         LOADING SCREEN
+    ========================================== -->
+
+    <div class="loading-screen" id="loadingScreen">
+
+        <img src="../images/logo-mr.png"
+            alt="RĐ Coaching">
+
+        <div class="loading-spinner"></div>
+
+        <p>Učitavanje trenerskog panela...</p>
+
+    </div>
+
+
+    <!-- =========================================
+         APP LAYOUT
+    ========================================== -->
+
+    <div class="app-layout trainer-layout"
+        id="appLayout"
+        hidden>
+
+
+        <!-- =====================================
+             SIDEBAR
+        ====================================== -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-brand">
+
+                <img src="../images/logo-mr.png"
+                    alt="RĐ Coaching">
+
+                <div class="trainer-brand-text">
+
+                    <strong>RĐ COACHING</strong>
+
+                    <span>TRENERSKI PANEL</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- SIDEBAR NAVIGATION -->
+
+            <nav class="sidebar-nav">
+
+                <div class="nav-group">
+
+                    <span class="nav-group-title">
+                        GLAVNI MENI
+                    </span>
+
+                    <button type="button"
+                        class="nav-item active"
+                        data-page="dashboard">
+
+                        <i data-lucide="layout-dashboard"></i>
+
+                        <span>Početna</span>
+
+                    </button>
+
+                    <button type="button"
+                        class="nav-item"
+                        data-page="clients">
+
+                        <i data-lucide="users"></i>
+
+                        <span>Moji klijenti</span>
+
+                    </button>
+
+                    <button type="button"
+                        class="nav-item"
+                        data-page="training">
+
+                        <i data-lucide="dumbbell"></i>
+
+                        <span>Planovi treninga</span>
+
+                    </button>
+
+                    <button type="button"
+                        class="nav-item"
+                        data-page="nutrition">
+
+                        <i data-lucide="utensils"></i>
+
+                        <span>Planovi ishrane</span>
+
+                    </button>
+
+                    <button type="button"
+                        class="nav-item"
+                        data-page="progress">
+
+                        <i data-lucide="chart-no-axes-combined"></i>
+
+                        <span>Napredak klijenata</span>
+
+                    </button>
+
+                </div>
+
+
+                <div class="nav-group">
+
+                    <span class="nav-group-title">
+                        BIBLIOTEKA
+                    </span>
+
+                    <button type="button"
+                        class="nav-item"
+                        data-page="exercises">
+
+                        <i data-lucide="library"></i>
+
+                        <span>Baza vežbi</span>
+
+                    </button>
+
+                    <button type="button"
+                        class="nav-item"
+                        data-page="foods">
+
+                        <i data-lucide="apple"></i>
+
+                        <span>Baza namirnica</span>
+
+                    </button>
+
+                </div>
+
+
+                <div class="nav-group">
+
+                    <span class="nav-group-title">
+                        ORGANIZACIJA
+                    </span>
+
+                    <button type="button"
+                        class="nav-item"
+                        data-page="calendar">
+
+                        <i data-lucide="calendar-days"></i>
+
+                        <span>Kalendar</span>
+
+                    </button>
+
+                    <button type="button"
+                        class="nav-item"
+                        data-page="messages">
+
+                        <i data-lucide="message-circle"></i>
+
+                        <span>Poruke</span>
+
+                        <span class="nav-counter"
+                            id="messagesCounter"
+                            hidden>
+                            0
+                        </span>
+
+                    </button>
+
+                    <button type="button"
+                        class="nav-item"
+                        data-page="subscriptions">
+
+                        <i data-lucide="wallet"></i>
+
+                        <span>Pretplate</span>
+
+                    </button>
+
+                </div>
+
+
+                <div class="nav-group">
+
+                    <span class="nav-group-title">
+                        MOJ NALOG
+                    </span>
+
+                    <button type="button"
+                        class="nav-item"
+                        data-page="profile">
+
+                        <i data-lucide="user-round"></i>
+
+                        <span>Moj profil</span>
+
+                    </button>
+
+                    <button type="button"
+                        class="nav-item"
+                        data-page="settings">
+
+                        <i data-lucide="settings"></i>
+
+                        <span>Podešavanja</span>
+
+                    </button>
+
+                </div>
+
+            </nav>
+
+
+            <!-- SIDEBAR USER -->
+
+            <div class="sidebar-user">
+
+                <div class="avatar"
+                    id="sidebarAvatar">
+                    T
+                </div>
+
+                <div class="sidebar-user-info">
+
+                    <strong id="sidebarName">
+                        Trener
+                    </strong>
+
+                    <span>Personalni trener</span>
+
+                </div>
+
+                <button type="button"
+                    class="logout-button"
+                    id="logoutButton"
+                    aria-label="Odjavi se">
+
+                    <i data-lucide="log-out"></i>
+
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================
+             MAIN AREA
+        ====================================== -->
+
+        <div class="main-area">
+
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button type="button"
+                        class="menu-button"
+                        id="menuButton"
+                        aria-label="Otvori meni"
+                        aria-expanded="false">
+
+                        <i data-lucide="menu"></i>
+
+                    </button>
+
+                    <img class="mobile-logo"
+                        src="../images/logo-mr.png"
+                        alt="RĐ Coaching">
+
+                    <h1 id="pageTitle">
+                        Početna
+                    </h1>
+
+                </div>
+
+
+                <div class="topbar-right">
+
+                    <button type="button"
+                        class="icon-button notification-button"
+                        data-page="notifications"
+                        aria-label="Obaveštenja">
+
+                        <i data-lucide="bell"></i>
+
+                        <span class="notification-dot"
+                            id="notificationDot"
+                            hidden>
+                        </span>
+
+                    </button>
+
+                    <button type="button"
+                        class="header-profile-button"
+                        data-page="profile"
+                        aria-label="Moj profil">
+
+                        <div class="avatar"
+                            id="headerAvatar">
+                            T
+                        </div>
+
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- =================================
+                 MAIN CONTENT
+            ================================== -->
+
+            <main class="main-content">
+
+
+                <!-- =============================
+                     DASHBOARD
+                ============================== -->
+
+                <section class="page-section active"
+                    id="page-dashboard">
+
+
+                    <!-- WELCOME -->
+
+                    <div class="trainer-welcome">
+
+                        <div class="trainer-welcome-content">
+
+                            <span class="trainer-welcome-label">
+
+                                <i data-lucide="shield-check"></i>
+
+                                TRENERSKI PANEL
+
+                            </span>
+
+                            <h2>
+
+                                Dobrodošao,
+                                <span id="welcomeName">
+                                    treneru
+                                </span>!
+
+                            </h2>
+
+                            <p>
+                                Upravljaj klijentima, kreiraj
+                                planove i prati njihove rezultate.
+                            </p>
+
+                            <div class="trainer-welcome-date">
+
+                                <i data-lucide="calendar-days"></i>
+
+                                <span id="currentDate">—</span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="trainer-welcome-decoration">
+
+                            <i data-lucide="dumbbell"></i>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- STATISTICS -->
+
+                    <div class="trainer-stats-grid">
+
+                        <article class="trainer-stat-card">
+
+                            <div class="trainer-stat-top">
+
+                                <div class="trainer-stat-icon">
+
+                                    <i data-lucide="users"></i>
+
+                                </div>
+
+                                <span class="trainer-stat-label">
+                                    KLIJENTI
+                                </span>
+
+                            </div>
+
+                            <strong class="trainer-stat-value"
+                                id="activeClientsCount">
+                                —
+                            </strong>
+
+                            <span class="trainer-stat-description">
+                                Aktivni klijenti
+                            </span>
+
+                        </article>
+
+
+                        <article class="trainer-stat-card">
+
+                            <div class="trainer-stat-top">
+
+                                <div class="trainer-stat-icon">
+
+                                    <i data-lucide="user-plus"></i>
+
+                                </div>
+
+                                <span class="trainer-stat-label">
+                                    NOVI
+                                </span>
+
+                            </div>
+
+                            <strong class="trainer-stat-value"
+                                id="newClientsCount">
+                                —
+                            </strong>
+
+                            <span class="trainer-stat-description">
+                                Novi klijenti ovog meseca
+                            </span>
+
+                        </article>
+
+
+                        <article class="trainer-stat-card">
+
+                            <div class="trainer-stat-top">
+
+                                <div class="trainer-stat-icon">
+
+                                    <i data-lucide="message-circle"></i>
+
+                                </div>
+
+                                <span class="trainer-stat-label">
+                                    PORUKE
+                                </span>
+
+                            </div>
+
+                            <strong class="trainer-stat-value"
+                                id="unreadMessagesCount">
+                                —
+                            </strong>
+
+                            <span class="trainer-stat-description">
+                                Nepročitane poruke
+                            </span>
+
+                        </article>
+
+
+                        <article class="trainer-stat-card">
+
+                            <div class="trainer-stat-top">
+
+                                <div class="trainer-stat-icon warning">
+
+                                    <i data-lucide="calendar-clock"></i>
+
+                                </div>
+
+                                <span class="trainer-stat-label">
+                                    PRETPLATE
+                                </span>
+
+                            </div>
+
+                            <strong class="trainer-stat-value"
+                                id="expiringSubscriptionsCount">
+                                —
+                            </strong>
+
+                            <span class="trainer-stat-description">
+                                Pretplate pred istekom
+                            </span>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- QUICK ACTIONS -->
+
+                    <div class="trainer-section-heading">
+
+                        <div>
+
+                            <h3>Brze akcije</h3>
+
+                            <p>
+                                Najvažnije funkcije na jednom mestu.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="trainer-quick-grid">
+
+                        <button type="button"
+                            class="trainer-quick-action"
+                            id="quickAddClientButton"
+                            disabled>
+
+                            <div class="trainer-quick-icon">
+
+                                <i data-lucide="user-plus"></i>
+
+                            </div>
+
+                            <div>
+
+                                <strong>Dodaj klijenta</strong>
+
+                                <span>Pošalji pozivnicu</span>
+
+                            </div>
+
+                            <i class="quick-arrow"
+                                data-lucide="chevron-right">
+                            </i>
+
+                        </button>
+
+
+                        <button type="button"
+                            class="trainer-quick-action"
+                            id="quickCreateTrainingButton"
+                            data-page="training">
+
+                            <div class="trainer-quick-icon">
+
+                                <i data-lucide="dumbbell"></i>
+
+                            </div>
+
+                            <div>
+
+                                <strong>Plan treninga</strong>
+
+                                <span>Kreiraj individualni plan</span>
+
+                            </div>
+
+                            <i class="quick-arrow"
+                                data-lucide="chevron-right">
+                            </i>
+
+                        </button>
+
+
+                        <button type="button"
+                            class="trainer-quick-action"
+                            id="quickCreateNutritionButton"
+                            data-page="nutrition">
+
+                            <div class="trainer-quick-icon">
+
+                                <i data-lucide="utensils"></i>
+
+                            </div>
+
+                            <div>
+
+                                <strong>Plan ishrane</strong>
+
+                                <span>Pripremi plan obroka</span>
+
+                            </div>
+
+                            <i class="quick-arrow"
+                                data-lucide="chevron-right">
+                            </i>
+
+                        </button>
+
+
+                        <button type="button"
+                            class="trainer-quick-action"
+                            data-page="messages">
+
+                            <div class="trainer-quick-icon">
+
+                                <i data-lucide="send"></i>
+
+                            </div>
+
+                            <div>
+
+                                <strong>Pošalji poruku</strong>
+
+                                <span>Kontaktiraj klijenta</span>
+
+                            </div>
+
+                            <i class="quick-arrow"
+                                data-lucide="chevron-right">
+                            </i>
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- DASHBOARD PANELS -->
+
+                    <div class="trainer-dashboard-grid">
+
+
+                        <!-- RECENT CLIENTS -->
+
+                        <article class="panel-card trainer-panel">
+
+                            <div class="trainer-panel-header">
+
+                                <div>
+
+                                    <h3>Moji klijenti</h3>
+
+                                    <p>Pregled dodeljenih klijenata</p>
+
+                                </div>
+
+                                <button type="button"
+                                    class="trainer-text-button"
+                                    data-page="clients">
+
+                                    Prikaži sve
+
+                                    <i data-lucide="arrow-right"></i>
+
+                                </button>
+
+                            </div>
+
+                            <div class="trainer-client-list"
+                                id="dashboardClientsList">
+
+                                <div class="trainer-empty-state">
+
+                                    <div class="trainer-empty-icon">
+
+                                        <i data-lucide="users"></i>
+
+                                    </div>
+
+                                    <h4>Pregled klijenata</h4>
+
+                                    <p>
+                                        Ovde će biti prikazani
+                                        tvoji klijenti.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- DAILY TASKS -->
+
+                        <article class="panel-card trainer-panel">
+
+                            <div class="trainer-panel-header">
+
+                                <div>
+
+                                    <h3>Današnje obaveze</h3>
+
+                                    <p>Planirane aktivnosti</p>
+
+                                </div>
+
+                                <button type="button"
+                                    class="trainer-text-button"
+                                    data-page="calendar">
+
+                                    Kalendar
+
+                                    <i data-lucide="arrow-right"></i>
+
+                                </button>
+
+                            </div>
+
+                            <div id="dashboardTasksList">
+
+                                <div class="trainer-empty-state">
+
+                                    <div class="trainer-empty-icon">
+
+                                        <i data-lucide="calendar-check"></i>
+
+                                    </div>
+
+                                    <h4>Pregled obaveza</h4>
+
+                                    <p>
+                                        Planirane obaveze biće
+                                        prikazane na ovom mestu.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- RECENT ACTIVITY -->
+
+                        <article class="panel-card trainer-panel">
+
+                            <div class="trainer-panel-header">
+
+                                <div>
+
+                                    <h3>Poslednje aktivnosti</h3>
+
+                                    <p>Aktivnosti tvojih klijenata</p>
+
+                                </div>
+
+                            </div>
+
+                            <div id="dashboardActivityList">
+
+                                <div class="trainer-empty-state">
+
+                                    <div class="trainer-empty-icon">
+
+                                        <i data-lucide="activity"></i>
+
+                                    </div>
+
+                                    <h4>Aktivnosti klijenata</h4>
+
+                                    <p>
+                                        Ovde će biti prikazani
+                                        završeni treninzi, merenja
+                                        i ostale aktivnosti.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- EXPIRING SUBSCRIPTIONS -->
+
+                        <article class="panel-card trainer-panel">
+
+                            <div class="trainer-panel-header">
+
+                                <div>
+
+                                    <h3>Pretplate pred istekom</h3>
+
+                                    <p>Pregled narednih 7 dana</p>
+
+                                </div>
+
+                                <button type="button"
+                                    class="trainer-text-button"
+                                    data-page="subscriptions">
+
+                                    Sve pretplate
+
+                                    <i data-lucide="arrow-right"></i>
+
+                                </button>
+
+                            </div>
+
+                            <div id="dashboardSubscriptionsList">
+
+                                <div class="trainer-empty-state">
+
+                                    <div class="trainer-empty-icon">
+
+                                        <i data-lucide="wallet"></i>
+
+                                    </div>
+
+                                    <h4>Pregled pretplata</h4>
+
+                                    <p>
+                                        Pretplate koje uskoro
+                                        ističu biće prikazane ovde.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =============================
+                     CLIENTS
+                ============================== -->
+
+                <section class="page-section"
+                    id="page-clients">
+
+                    <div class="trainer-page-heading">
+
+                        <div>
+
+                            <h2>Moji klijenti</h2>
+
+                            <p>
+                                Upravljaj klijentima i njihovim
+                                individualnim programima.
+                            </p>
+
+                        </div>
+
+                        <button type="button"
+                            class="trainer-primary-button"
+                            id="addClientButton"
+                            disabled>
+
+                            <i data-lucide="user-plus"></i>
+
+                            Dodaj klijenta
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- CLIENT FILTERS -->
+
+                    <div class="panel-card trainer-filter-card">
+
+                        <div class="trainer-search">
+
+                            <i data-lucide="search"></i>
+
+                            <input type="search"
+                                id="clientSearchInput"
+                                placeholder="Pretraži klijente..."
+                                aria-label="Pretraži klijente">
+
+                        </div>
+
+                        <select class="trainer-select"
+                            id="clientStatusFilter"
+                            aria-label="Status klijenta">
+
+                            <option value="all">
+                                Svi statusi
+                            </option>
+
+                            <option value="active">
+                                Aktivni
+                            </option>
+
+                            <option value="pending">
+                                Čekaju aktivaciju
+                            </option>
+
+                            <option value="inactive">
+                                Neaktivni
+                            </option>
+
+                            <option value="archived">
+                                Arhivirani
+                            </option>
+
+                        </select>
+
+                        <select class="trainer-select"
+                            id="clientSortFilter"
+                            aria-label="Sortiranje klijenata">
+
+                            <option value="newest">
+                                Najnoviji
+                            </option>
+
+                            <option value="oldest">
+                                Najstariji
+                            </option>
+
+                            <option value="name-asc">
+                                Ime A–Z
+                            </option>
+
+                            <option value="name-desc">
+                                Ime Z–A
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="trainer-results-header">
+
+                        <span id="clientsResultsCount">
+                            — klijenata
+                        </span>
+
+                    </div>
+
+
+                    <div class="trainer-clients-grid"
+                        id="clientsGrid">
+
+                        <div class="panel-card trainer-empty-state">
+
+                            <div class="trainer-empty-icon">
+
+                                <i data-lucide="users"></i>
+
+                            </div>
+
+                            <h3>Pregled klijenata</h3>
+
+                            <p>
+                                Lista će biti dostupna nakon
+                                povezivanja sa bazom podataka.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =============================
+                     TRAINING PLANS
+                ============================== -->
+
+                <section class="page-section"
+                    id="page-training">
+
+                    <div class="trainer-page-heading">
+
+                        <div>
+
+                            <h2>Planovi treninga</h2>
+
+                            <p>
+                                Kreiraj individualne programe
+                                treninga za svoje klijente.
+                            </p>
+
+                        </div>
+
+                        <button type="button"
+                            class="trainer-primary-button"
+                            id="createTrainingPlanButton"
+                            disabled>
+
+                            <i data-lucide="plus"></i>
+
+                            Novi plan treninga
+
+                        </button>
+
+                    </div>
+
+                    <div class="panel-card trainer-filter-card">
+
+                        <div class="trainer-search">
+
+                            <i data-lucide="search"></i>
+
+                            <input type="search"
+                                id="trainingSearchInput"
+                                placeholder="Pretraži planove treninga..."
+                                aria-label="Pretraži planove treninga">
+
+                        </div>
+
+                        <select class="trainer-select"
+                            id="trainingClientFilter"
+                            aria-label="Izaberi klijenta">
+
+                            <option value="all">
+                                Svi klijenti
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div id="trainingPlansList">
+
+                        <div class="panel-card trainer-empty-state">
+
+                            <div class="trainer-empty-icon">
+
+                                <i data-lucide="dumbbell"></i>
+
+                            </div>
+
+                            <h3>Planovi treninga</h3>
+
+                            <p>
+                                Kreiraj treninge sa vežbama,
+                                serijama, ponavljanjima i pauzama.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =============================
+                     NUTRITION PLANS
+                ============================== -->
+
+                <section class="page-section"
+                    id="page-nutrition">
+
+                    <div class="trainer-page-heading">
+
+                        <div>
+
+                            <h2>Planovi ishrane</h2>
+
+                            <p>
+                                Individualni obroci, kalorije
+                                i makronutrijenti.
+                            </p>
+
+                        </div>
+
+                        <button type="button"
+                            class="trainer-primary-button"
+                            id="createNutritionPlanButton"
+                            disabled>
+
+                            <i data-lucide="plus"></i>
+
+                            Novi plan ishrane
+
+                        </button>
+
+                    </div>
+
+                    <div class="panel-card trainer-filter-card">
+
+                        <div class="trainer-search">
+
+                            <i data-lucide="search"></i>
+
+                            <input type="search"
+                                id="nutritionSearchInput"
+                                placeholder="Pretraži planove ishrane..."
+                                aria-label="Pretraži planove ishrane">
+
+                        </div>
+
+                        <select class="trainer-select"
+                            id="nutritionClientFilter"
+                            aria-label="Izaberi klijenta">
+
+                            <option value="all">
+                                Svi klijenti
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div id="nutritionPlansList">
+
+                        <div class="panel-card trainer-empty-state">
+
+                            <div class="trainer-empty-icon">
+
+                                <i data-lucide="utensils"></i>
+
+                            </div>
+
+                            <h3>Planovi ishrane</h3>
+
+                            <p>
+                                Pripremi individualne jelovnike
+                                prilagođene ciljevima klijenata.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =============================
+                     CLIENT PROGRESS
+                ============================== -->
+
+                <section class="page-section"
+                    id="page-progress">
+
+                    <div class="trainer-page-heading">
+
+                        <div>
+
+                            <h2>Napredak klijenata</h2>
+
+                            <p>
+                                Prati rezultate, telesnu težinu,
+                                mere i fotografije napretka.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="panel-card trainer-filter-card">
+
+                        <select class="trainer-select"
+                            id="progressClientFilter"
+                            aria-label="Izaberi klijenta">
+
+                            <option value="">
+                                Izaberi klijenta
+                            </option>
+
+                        </select>
+
+                        <select class="trainer-select"
+                            id="progressPeriodFilter"
+                            aria-label="Period napretka">
+
+                            <option value="30">
+                                Poslednjih 30 dana
+                            </option>
+
+                            <option value="90">
+                                Poslednja 3 meseca
+                            </option>
+
+                            <option value="180">
+                                Poslednjih 6 meseci
+                            </option>
+
+                            <option value="365">
+                                Poslednjih godinu dana
+                            </option>
+
+                            <option value="all">
+                                Celokupan period
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div id="clientProgressContent">
+
+                        <div class="panel-card trainer-empty-state">
+
+                            <div class="trainer-empty-icon">
+
+                                <i data-lucide="chart-no-axes-combined"></i>
+
+                            </div>
+
+                            <h3>Rezultati klijenata</h3>
+
+                            <p>
+                                Izaberi klijenta za pregled
+                                njegovog napretka.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =============================
+                     EXERCISE LIBRARY
+                ============================== -->
+
+                <section class="page-section"
+                    id="page-exercises">
+
+                    <div class="trainer-page-heading">
+
+                        <div>
+
+                            <h2>Baza vežbi</h2>
+
+                            <p>
+                                Biblioteka vežbi za kreiranje
+                                individualnih treninga.
+                            </p>
+
+                        </div>
+
+                        <button type="button"
+                            class="trainer-primary-button"
+                            id="addExerciseButton"
+                            disabled>
+
+                            <i data-lucide="plus"></i>
+
+                            Dodaj vežbu
+
+                        </button>
+
+                    </div>
+
+                    <div class="panel-card trainer-filter-card">
+
+                        <div class="trainer-search">
+
+                            <i data-lucide="search"></i>
+
+                            <input type="search"
+                                id="exerciseSearchInput"
+                                placeholder="Pretraži vežbe..."
+                                aria-label="Pretraži vežbe">
+
+                        </div>
+
+                        <select class="trainer-select"
+                            id="exerciseMuscleFilter"
+                            aria-label="Mišićna grupa">
+
+                            <option value="all">
+                                Sve mišićne grupe
+                            </option>
+
+                            <option value="chest">Grudi</option>
+
+                            <option value="back">Leđa</option>
+
+                            <option value="shoulders">Ramena</option>
+
+                            <option value="biceps">Biceps</option>
+
+                            <option value="triceps">Triceps</option>
+
+                            <option value="legs">Noge</option>
+
+                            <option value="glutes">Gluteus</option>
+
+                            <option value="core">Trbušni mišići</option>
+
+                            <option value="full-body">Celo telo</option>
+
+                            <option value="cardio">Kardio</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="trainer-library-grid"
+                        id="exercisesGrid">
+
+                        <div class="panel-card trainer-empty-state">
+
+                            <div class="trainer-empty-icon">
+
+                                <i data-lucide="library"></i>
+
+                            </div>
+
+                            <h3>Biblioteka vežbi</h3>
+
+                            <p>
+                                Dodaj vežbe sa opisima,
+                                fotografijama i video uputstvima.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =============================
+                     FOOD LIBRARY
+                ============================== -->
+
+                <section class="page-section"
+                    id="page-foods">
+
+                    <div class="trainer-page-heading">
+
+                        <div>
+
+                            <h2>Baza namirnica</h2>
+
+                            <p>
+                                Nutritivne vrednosti za precizno
+                                kreiranje planova ishrane.
+                            </p>
+
+                        </div>
+
+                        <button type="button"
+                            class="trainer-primary-button"
+                            id="addFoodButton"
+                            disabled>
+
+                            <i data-lucide="plus"></i>
+
+                            Dodaj namirnicu
+
+                        </button>
+
+                    </div>
+
+                    <div class="panel-card trainer-filter-card">
+
+                        <div class="trainer-search">
+
+                            <i data-lucide="search"></i>
+
+                            <input type="search"
+                                id="foodSearchInput"
+                                placeholder="Pretraži namirnice..."
+                                aria-label="Pretraži namirnice">
+
+                        </div>
+
+                        <select class="trainer-select"
+                            id="foodCategoryFilter"
+                            aria-label="Kategorija namirnice">
+
+                            <option value="all">
+                                Sve kategorije
+                            </option>
+
+                            <option value="meat">Meso</option>
+
+                            <option value="fish">Riba</option>
+
+                            <option value="eggs">Jaja</option>
+
+                            <option value="dairy">Mlečni proizvodi</option>
+
+                            <option value="grains">Žitarice</option>
+
+                            <option value="vegetables">Povrće</option>
+
+                            <option value="fruit">Voće</option>
+
+                            <option value="nuts">Orašasti plodovi</option>
+
+                            <option value="fats">Ulja i masti</option>
+
+                            <option value="supplements">Suplementi</option>
+
+                            <option value="other">Ostalo</option>
+
+                        </select>
+
+                    </div>
+
+                    <div id="foodsList">
+
+                        <div class="panel-card trainer-empty-state">
+
+                            <div class="trainer-empty-icon">
+
+                                <i data-lucide="apple"></i>
+
+                            </div>
+
+                            <h3>Biblioteka namirnica</h3>
+
+                            <p>
+                                Ovde će biti dostupne namirnice
+                                sa nutritivnim vrednostima
+                                na 100 grama.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =============================
+                     CALENDAR
+                ============================== -->
+
+                <section class="page-section"
+                    id="page-calendar">
+
+                    <div class="trainer-page-heading">
+
+                        <div>
+
+                            <h2>Kalendar</h2>
+
+                            <p>
+                                Organizuj termine, obaveze
+                                i aktivnosti.
+                            </p>
+
+                        </div>
+
+                        <button type="button"
+                            class="trainer-primary-button"
+                            id="addCalendarEventButton"
+                            disabled>
+
+                            <i data-lucide="calendar-plus"></i>
+
+                            Nova obaveza
+
+                        </button>
+
+                    </div>
+
+                    <div id="trainerCalendar">
+
+                        <div class="panel-card trainer-empty-state">
+
+                            <div class="trainer-empty-icon">
+
+                                <i data-lucide="calendar-days"></i>
+
+                            </div>
+
+                            <h3>Kalendar aktivnosti</h3>
+
+                            <p>
+                                Termini i planirane obaveze
+                                biće prikazani ovde.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =============================
+                     MESSAGES
+                ============================== -->
+
+                <section class="page-section"
+                    id="page-messages">
+
+                    <div class="trainer-page-heading">
+
+                        <div>
+
+                            <h2>Poruke</h2>
+
+                            <p>
+                                Privatna komunikacija sa
+                                tvojim klijentima.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="trainer-chat-layout">
+
+                        <aside class="panel-card trainer-chat-sidebar">
+
+                            <div class="trainer-chat-heading">
+
+                                <h3>Razgovori</h3>
+
+                            </div>
+
+                            <div class="trainer-search">
+
+                                <i data-lucide="search"></i>
+
+                                <input type="search"
+                                    id="conversationSearchInput"
+                                    placeholder="Pretraži razgovore..."
+                                    aria-label="Pretraži razgovore">
+
+                            </div>
+
+                            <div id="conversationsList">
+
+                                <div class="trainer-chat-empty">
+
+                                    <i data-lucide="messages-square"></i>
+
+                                    <p>Pregled razgovora</p>
+
+                                </div>
+
+                            </div>
+
+                        </aside>
+
+                        <div class="panel-card trainer-chat-content"
+                            id="chatContent">
+
+                            <div class="trainer-empty-state">
+
+                                <div class="trainer-empty-icon">
+
+                                    <i data-lucide="message-circle"></i>
+
+                                </div>
+
+                                <h3>Izaberi razgovor</h3>
+
+                                <p>
+                                    Izaberi klijenta sa kojim
+                                    želiš da razgovaraš.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =============================
+                     SUBSCRIPTIONS
+                ============================== -->
+
+                <section class="page-section"
+                    id="page-subscriptions">
+
+                    <div class="trainer-page-heading">
+
+                        <div>
+
+                            <h2>Pretplate</h2>
+
+                            <p>
+                                Evidencija članstva, uplata
+                                i datuma isteka.
+                            </p>
+
+                        </div>
+
+                        <button type="button"
+                            class="trainer-primary-button"
+                            id="addSubscriptionButton"
+                            disabled>
+
+                            <i data-lucide="plus"></i>
+
+                            Nova pretplata
+
+                        </button>
+
+                    </div>
+
+                    <div class="trainer-stats-grid">
+
+                        <article class="trainer-stat-card">
+
+                            <div class="trainer-stat-icon">
+
+                                <i data-lucide="badge-check"></i>
+
+                            </div>
+
+                            <strong class="trainer-stat-value"
+                                id="subscriptionsActiveCount">
+                                —
+                            </strong>
+
+                            <span class="trainer-stat-description">
+                                Aktivne pretplate
+                            </span>
+
+                        </article>
+
+                        <article class="trainer-stat-card">
+
+                            <div class="trainer-stat-icon warning">
+
+                                <i data-lucide="clock"></i>
+
+                            </div>
+
+                            <strong class="trainer-stat-value"
+                                id="subscriptionsExpiringCount">
+                                —
+                            </strong>
+
+                            <span class="trainer-stat-description">
+                                Uskoro ističu
+                            </span>
+
+                        </article>
+
+                        <article class="trainer-stat-card">
+
+                            <div class="trainer-stat-icon danger">
+
+                                <i data-lucide="circle-x"></i>
+
+                            </div>
+
+                            <strong class="trainer-stat-value"
+                                id="subscriptionsExpiredCount">
+                                —
+                            </strong>
+
+                            <span class="trainer-stat-description">
+                                Istekle pretplate
+                            </span>
+
+                        </article>
+
+                        <article class="trainer-stat-card">
+
+                            <div class="trainer-stat-icon">
+
+                                <i data-lucide="wallet"></i>
+
+                            </div>
+
+                            <strong class="trainer-stat-value"
+                                id="monthlyRevenue">
+                                —
+                            </strong>
+
+                            <span class="trainer-stat-description">
+                                Uplate ovog meseca
+                            </span>
+
+                        </article>
+
+                    </div>
+
+                    <div class="panel-card trainer-filter-card">
+
+                        <div class="trainer-search">
+
+                            <i data-lucide="search"></i>
+
+                            <input type="search"
+                                id="subscriptionSearchInput"
+                                placeholder="Pretraži klijente..."
+                                aria-label="Pretraži pretplate">
+
+                        </div>
+
+                        <select class="trainer-select"
+                            id="subscriptionStatusFilter"
+                            aria-label="Status pretplate">
+
+                            <option value="all">Sve pretplate</option>
+
+                            <option value="active">Aktivne</option>
+
+                            <option value="expiring">Pred istekom</option>
+
+                            <option value="expired">Istekle</option>
+
+                        </select>
+
+                    </div>
+
+                    <div id="subscriptionsList">
+
+                        <div class="panel-card trainer-empty-state">
+
+                            <div class="trainer-empty-icon">
+
+                                <i data-lucide="wallet"></i>
+
+                            </div>
+
+                            <h3>Evidencija pretplata</h3>
+
+                            <p>
+                                Ovde će biti prikazane pretplate
+                                i evidentirane uplate klijenata.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =============================
+                     NOTIFICATIONS
+                ============================== -->
+
+                <section class="page-section"
+                    id="page-notifications">
+
+                    <div class="trainer-page-heading">
+
+                        <div>
+
+                            <h2>Obaveštenja</h2>
+
+                            <p>
+                                Važne informacije i aktivnosti
+                                klijenata.
+                            </p>
+
+                        </div>
+
+                        <button type="button"
+                            class="secondary-button"
+                            id="markAllNotificationsReadButton"
+                            disabled>
+
+                            <i data-lucide="check-check"></i>
+
+                            Označi sve kao pročitano
+
+                        </button>
+
+                    </div>
+
+                    <div id="notificationsList">
+
+                        <div class="panel-card trainer-empty-state">
+
+                            <div class="trainer-empty-icon">
+
+                                <i data-lucide="bell"></i>
+
+                            </div>
+
+                            <h3>Obaveštenja</h3>
+
+                            <p>
+                                Nova obaveštenja biće
+                                prikazana ovde.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =============================
+                     TRAINER PROFILE
+                ============================== -->
+
+                <section class="page-section"
+                    id="page-profile">
+
+                    <div class="trainer-page-heading">
+
+                        <div>
+
+                            <h2>Moj profil</h2>
+
+                            <p>
+                                Upravljaj svojim ličnim podacima.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="panel-card profile-card">
+
+                        <div class="profile-cover"></div>
+
+                        <div class="profile-details">
+
+                            <div class="profile-avatar-wrapper">
+
+                                <div class="avatar large-avatar"
+                                    id="profileAvatar">
+                                    T
+                                </div>
+
+                                <button type="button"
+                                    class="avatar-camera-button"
+                                    id="avatarCameraButton"
+                                    aria-label="Promeni profilnu fotografiju"
+                                    disabled>
+
+                                    <i data-lucide="camera"></i>
+
+                                </button>
+
+                            </div>
+
+                            <h2 id="profileFullName">
+                                Personalni trener
+                            </h2>
+
+                            <span class="profile-role">
+                                Personalni trener
+                            </span>
+
+                            <div class="profile-account-status">
+
+                                <span class="status-dot"></span>
+
+                                <span id="profileStatus">
+                                    Aktivan nalog
+                                </span>
+
+                            </div>
+
+                            <input type="file"
+                                id="avatarInput"
+                                accept="image/jpeg,image/png,image/webp"
+                                hidden>
+
+                            <div class="avatar-actions">
+
+                                <button type="button"
+                                    class="secondary-button"
+                                    id="changeAvatarButton"
+                                    disabled>
+
+                                    <i data-lucide="image"></i>
+
+                                    Promeni fotografiju
+
+                                </button>
+
+                                <button type="button"
+                                    class="danger-outline-button"
+                                    id="removeAvatarButton"
+                                    hidden
+                                    disabled>
+
+                                    <i data-lucide="trash-2"></i>
+
+                                    Ukloni
+
+                                </button>
+
+                            </div>
+
+                            <p class="avatar-hint">
+                                JPG, PNG ili WEBP. Maksimalno 5 MB.
+                            </p>
+
+                            <div class="profile-form-feedback"
+                                id="avatarFeedback"
+                                role="status"
+                                aria-live="polite"
+                                hidden>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PERSONAL INFORMATION -->
+
+                    <div class="panel-card profile-edit-card">
+
+                        <div class="profile-section-heading">
+
+                            <i data-lucide="user-round"></i>
+
+                            <div>
+
+                                <h3>Lični podaci</h3>
+
+                                <p>
+                                    Podaci tvog korisničkog naloga.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <form id="profileForm">
+
+                            <div class="profile-form-grid">
+
+                                <div class="profile-form-group">
+
+                                    <label for="profileFirstName">
+                                        Ime
+                                    </label>
+
+                                    <input type="text"
+                                        id="profileFirstName"
+                                        maxlength="60"
+                                        autocomplete="given-name"
+                                        required>
+
+                                </div>
+
+                                <div class="profile-form-group">
+
+                                    <label for="profileLastName">
+                                        Prezime
+                                    </label>
+
+                                    <input type="text"
+                                        id="profileLastName"
+                                        maxlength="60"
+                                        autocomplete="family-name"
+                                        required>
+
+                                </div>
+
+                                <div class="profile-form-group">
+
+                                    <label for="profilePhone">
+                                        Broj telefona
+                                    </label>
+
+                                    <input type="tel"
+                                        id="profilePhone"
+                                        maxlength="30"
+                                        autocomplete="tel">
+
+                                </div>
+
+                                <div class="profile-form-group">
+
+                                    <label for="profileEmailInput">
+                                        Email adresa
+                                    </label>
+
+                                    <div class="locked-input-wrapper">
+
+                                        <input type="email"
+                                            id="profileEmailInput"
+                                            readonly>
+
+                                        <i data-lucide="lock"></i>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="profile-form-feedback"
+                                id="profileFormFeedback"
+                                role="status"
+                                aria-live="polite"
+                                hidden>
+                            </div>
+
+                            <div class="profile-form-actions">
+
+                                <button type="button"
+                                    class="secondary-button"
+                                    id="cancelProfileButton"
+                                    disabled>
+
+                                    Otkaži
+
+                                </button>
+
+                                <button type="submit"
+                                    class="primary-button"
+                                    id="saveProfileButton"
+                                    disabled>
+
+                                    <i data-lucide="save"></i>
+
+                                    Sačuvaj izmene
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+
+                    <!-- ACCOUNT SECURITY -->
+
+                    <div class="panel-card profile-edit-card">
+
+                        <div class="profile-section-heading">
+
+                            <i data-lucide="shield-check"></i>
+
+                            <div>
+
+                                <h3>Bezbednost naloga</h3>
+
+                                <p>
+                                    Zaštiti svoj korisnički nalog.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <button type="button"
+                            class="profile-security-button"
+                            id="changePasswordButton"
+                            disabled>
+
+                            <div class="security-button-icon">
+
+                                <i data-lucide="key-round"></i>
+
+                            </div>
+
+                            <div class="security-button-text">
+
+                                <strong>Promeni lozinku</strong>
+
+                                <span>
+                                    Ažuriraj lozinku naloga
+                                </span>
+
+                            </div>
+
+                            <i data-lucide="chevron-right"></i>
+
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =============================
+                     SETTINGS
+                ============================== -->
+
+                <section class="page-section"
+                    id="page-settings">
+
+                    <div class="trainer-page-heading">
+
+                        <div>
+
+                            <h2>Podešavanja</h2>
+
+                            <p>
+                                Upravljaj svojim nalogom
+                                i podešavanjima portala.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="panel-card">
+
+                        <button type="button"
+                            class="settings-item"
+                            data-page="profile">
+
+                            <i data-lucide="user-round"></i>
+
+                            <span>Moj profil</span>
+
+                            <i data-lucide="chevron-right"></i>
+
+                        </button>
+
+                        <button type="button"
+                            class="settings-item"
+                            data-page="notifications">
+
+                            <i data-lucide="bell"></i>
+
+                            <span>Obaveštenja</span>
+
+                            <i data-lucide="chevron-right"></i>
+
+                        </button>
+
+                        <button type="button"
+                            class="settings-item"
+                            id="settingsLogoutButton">
+
+                            <i data-lucide="log-out"></i>
+
+                            <span>Odjavi se</span>
+
+                            <i data-lucide="chevron-right"></i>
+
+                        </button>
+
+                    </div>
+
+                    <div class="panel-card trainer-app-info">
+
+                        <img src="../images/logo-mr.png"
+                            alt="RĐ Coaching">
+
+                        <h3>RĐ Coaching</h3>
+
+                        <p>Trenerski panel</p>
+
+                        <span>Verzija 1.0.0</span>
+
+                    </div>
+
+                </section>
+
+
+                <!-- FOOTER -->
+
+                <footer class="portal-footer">
+
+                    <p>
+                        © 2026 RĐ Coaching.
+                        Sva prava zadržana.
+                    </p>
+
+                    <p>
+
+                        Sajt dizajnirao i razvio
+
+                        <a href="https://smartdesignhub.rs"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            Smart Design Hub
+
+                        </a>
+
+                    </p>
+
+                </footer>
+
+            </main>
+
+        </div>
+
+
+        <!-- =====================================
+             MOBILE NAVIGATION
+        ====================================== -->
+
+        <nav class="mobile-nav trainer-mobile-nav">
+
+            <button type="button"
+                class="mobile-nav-item active"
+                data-page="dashboard">
+
+                <i data-lucide="layout-dashboard"></i>
+
+                <span>Početna</span>
+
+            </button>
+
+            <button type="button"
+                class="mobile-nav-item"
+                data-page="clients">
+
+                <i data-lucide="users"></i>
+
+                <span>Klijenti</span>
+
+            </button>
+
+            <button type="button"
+                class="mobile-nav-item"
+                data-page="training">
+
+                <i data-lucide="dumbbell"></i>
+
+                <span>Treninzi</span>
+
+            </button>
+
+            <button type="button"
+                class="mobile-nav-item"
+                data-page="messages">
+
+                <i data-lucide="message-circle"></i>
+
+                <span>Poruke</span>
+
+            </button>
+
+            <button type="button"
+                class="mobile-nav-item"
+                data-page="profile">
+
+                <i data-lucide="user-round"></i>
+
+                <span>Profil</span>
+
+            </button>
+
+        </nav>
+
+    </div>
+
+
+    <!-- SIDEBAR OVERLAY -->
+
+    <div class="sidebar-overlay"
+        id="sidebarOverlay">
+    </div>
+
+
+    <!-- TOAST NOTIFICATIONS -->
+
+    <div class="toast-container"
+        id="toastContainer"
+        role="status"
+        aria-live="polite">
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script type="module"
+        src="js/trainer.js">
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,2127 @@
+
+/* =============================================
+   RĐ COACHING - TRAINER PORTAL
+   Smart Design Hub
+============================================= */
+
+
+/* =============================================
+   TRAINER VARIABLES
+============================================= */
+
+.trainer-layout {
+    --trainer-accent: #20dccc;
+    --trainer-warning: #f5b942;
+    --trainer-danger: #ff6975;
+    --trainer-success: #43d6a0;
+}
+
+
+/* =============================================
+   SIDEBAR BRAND
+============================================= */
+
+.trainer-layout .sidebar-brand {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+
+    padding: 24px 18px;
+}
+
+.trainer-layout .sidebar-brand img {
+    width: 46px;
+    height: 46px;
+
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.trainer-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    min-width: 0;
+}
+
+.trainer-brand-text strong {
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+
+    white-space: nowrap;
+}
+
+.trainer-brand-text span {
+    color: var(--primary);
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+
+/* =============================================
+   SIDEBAR NAVIGATION
+============================================= */
+
+.trainer-layout .sidebar {
+    display: flex;
+    flex-direction: column;
+}
+
+.trainer-layout .sidebar-nav {
+    flex: 1;
+    min-height: 0;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    padding: 8px 12px 20px;
+}
+
+.trainer-layout .sidebar-nav::-webkit-scrollbar {
+    width: 4px;
+}
+
+.trainer-layout .sidebar-nav::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 10px;
+}
+
+.trainer-layout .nav-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    margin-bottom: 20px;
+}
+
+.trainer-layout .nav-group-title {
+    display: block;
+
+    padding: 8px 12px;
+
+    color: var(--muted);
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+.trainer-layout .nav-item {
+    min-height: 43px;
+
+    padding: 11px 12px;
+
+    font-size: 12px;
+}
+
+.trainer-layout .nav-item svg {
+    width: 18px;
+    height: 18px;
+
+    flex-shrink: 0;
+}
+
+.trainer-layout .nav-item span {
+    text-align: left;
+}
+
+.trainer-layout .sidebar-user {
+    flex-shrink: 0;
+}
+
+.nav-counter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 20px;
+    height: 20px;
+
+    margin-left: auto;
+    padding: 0 5px;
+
+    background: var(--primary);
+    color: var(--bg);
+
+    border-radius: 6px;
+
+    font-size: 10px;
+    font-weight: 800;
+}
+
+
+/* =============================================
+   MAIN CONTENT
+============================================= */
+
+.trainer-layout .main-content {
+    width: 100%;
+    min-width: 0;
+}
+
+.trainer-layout .page-section {
+    min-width: 0;
+}
+
+.trainer-layout .panel-card {
+    min-width: 0;
+}
+
+.trainer-layout button:disabled {
+    cursor: not-allowed;
+}
+
+
+/* =============================================
+   WELCOME BANNER
+============================================= */
+
+.trainer-welcome {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 215px;
+
+    padding: 32px;
+    margin-bottom: 26px;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 90% 20%,
+            rgba(32, 220, 204, 0.14),
+            transparent 40%
+        ),
+        linear-gradient(
+            125deg,
+            #122c35 0%,
+            #10232c 55%,
+            #102029 100%
+        );
+
+    border: 1px solid rgba(32, 220, 204, 0.18);
+    border-radius: 20px;
+}
+
+.trainer-welcome-content {
+    position: relative;
+    z-index: 2;
+
+    max-width: 75%;
+}
+
+.trainer-welcome-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 7px 11px;
+    margin-bottom: 18px;
+
+    color: var(--primary);
+    background: rgba(32, 220, 204, 0.08);
+
+    border: 1px solid rgba(32, 220, 204, 0.15);
+    border-radius: 7px;
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+.trainer-welcome-label svg {
+    width: 14px;
+    height: 14px;
+}
+
+.trainer-welcome h2 {
+    color: var(--text);
+
+    font-size: clamp(25px, 3vw, 36px);
+    font-weight: 800;
+    line-height: 1.3;
+
+    margin-bottom: 10px;
+}
+
+.trainer-welcome h2 span {
+    color: var(--primary);
+}
+
+.trainer-welcome p {
+    max-width: 530px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.trainer-welcome-date {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    margin-top: 22px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.trainer-welcome-date svg {
+    width: 17px;
+    height: 17px;
+
+    color: var(--primary);
+}
+
+.trainer-welcome-decoration {
+    position: absolute;
+
+    right: 45px;
+    top: 50%;
+
+    transform: translateY(-50%) rotate(-15deg);
+
+    pointer-events: none;
+
+    color: rgba(32, 220, 204, 0.08);
+}
+
+.trainer-welcome-decoration svg {
+    width: 175px;
+    height: 175px;
+
+    stroke-width: 1;
+}
+
+
+/* =============================================
+   STATISTICS CARDS
+============================================= */
+
+.trainer-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+
+    margin-bottom: 28px;
+}
+
+.trainer-stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+
+    min-width: 0;
+    min-height: 165px;
+
+    padding: 20px;
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    transition: var(--transition);
+}
+
+.trainer-stat-card:hover {
+    border-color: rgba(32, 220, 204, 0.3);
+    background: var(--card-hover);
+
+    transform: translateY(-2px);
+}
+
+.trainer-stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.trainer-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    flex-shrink: 0;
+
+    background: var(--primary-soft);
+    color: var(--primary);
+
+    border-radius: 12px;
+}
+
+.trainer-stat-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.trainer-stat-icon.warning {
+    color: var(--trainer-warning);
+    background: rgba(245, 185, 66, 0.1);
+}
+
+.trainer-stat-icon.danger {
+    color: var(--trainer-danger);
+    background: rgba(255, 105, 117, 0.1);
+}
+
+.trainer-stat-label {
+    color: var(--muted);
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+
+    text-align: right;
+}
+
+.trainer-stat-value {
+    color: var(--text);
+
+    font-size: clamp(26px, 2.5vw, 34px);
+    font-weight: 800;
+    line-height: 1.2;
+
+    overflow-wrap: anywhere;
+}
+
+.trainer-stat-description {
+    color: var(--muted);
+
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+
+/* =============================================
+   SECTION HEADINGS
+============================================= */
+
+.trainer-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 16px;
+}
+
+.trainer-section-heading h3 {
+    color: var(--text);
+
+    font-size: 18px;
+    font-weight: 800;
+
+    margin-bottom: 5px;
+}
+
+.trainer-section-heading p {
+    color: var(--muted);
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* =============================================
+   QUICK ACTIONS
+============================================= */
+
+.trainer-quick-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+
+    margin-bottom: 30px;
+}
+
+.trainer-quick-action {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    min-width: 0;
+    min-height: 90px;
+
+    padding: 16px;
+
+    background: var(--card);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    text-align: left;
+
+    transition: var(--transition);
+}
+
+.trainer-quick-action:not(:disabled):hover {
+    background: var(--card-hover);
+    border-color: var(--primary);
+
+    transform: translateY(-2px);
+}
+
+.trainer-quick-action:disabled {
+    opacity: 0.5;
+}
+
+.trainer-quick-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    background: var(--primary-soft);
+    color: var(--primary);
+
+    border-radius: 11px;
+}
+
+.trainer-quick-icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+.trainer-quick-action > div:nth-child(2) {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    flex: 1;
+    min-width: 0;
+}
+
+.trainer-quick-action strong {
+    color: var(--text);
+
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+.trainer-quick-action span {
+    color: var(--muted);
+
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.trainer-quick-action .quick-arrow {
+    width: 16px;
+    height: 16px;
+
+    flex-shrink: 0;
+
+    color: var(--muted);
+}
+
+
+/* =============================================
+   DASHBOARD PANELS
+============================================= */
+
+.trainer-dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+
+    margin-bottom: 24px;
+}
+
+.trainer-panel {
+    display: flex;
+    flex-direction: column;
+
+    min-height: 310px;
+
+    padding: 23px;
+}
+
+.trainer-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding-bottom: 18px;
+    margin-bottom: 12px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.trainer-panel-header h3 {
+    color: var(--text);
+
+    font-size: 16px;
+    font-weight: 800;
+
+    margin-bottom: 5px;
+}
+
+.trainer-panel-header p {
+    color: var(--muted);
+
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.trainer-text-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    flex-shrink: 0;
+
+    padding: 8px 0;
+
+    background: transparent;
+    color: var(--primary);
+
+    border: none;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    transition: var(--transition);
+}
+
+.trainer-text-button svg {
+    width: 15px;
+    height: 15px;
+}
+
+.trainer-text-button:hover {
+    color: var(--text);
+}
+
+
+/* =============================================
+   EMPTY STATES
+============================================= */
+
+.trainer-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 230px;
+
+    padding: 30px 20px;
+
+    text-align: center;
+}
+
+.trainer-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 65px;
+    height: 65px;
+
+    margin-bottom: 18px;
+
+    background: var(--primary-soft);
+    color: var(--primary);
+
+    border: 1px solid rgba(32, 220, 204, 0.1);
+    border-radius: 18px;
+}
+
+.trainer-empty-icon svg {
+    width: 29px;
+    height: 29px;
+
+    stroke-width: 1.6;
+}
+
+.trainer-empty-state h3,
+.trainer-empty-state h4 {
+    color: var(--text);
+
+    font-size: 15px;
+    font-weight: 800;
+
+    margin-bottom: 9px;
+}
+
+.trainer-empty-state p {
+    max-width: 340px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.trainer-panel .trainer-empty-state {
+    min-height: 200px;
+
+    padding: 20px 10px;
+}
+
+
+/* =============================================
+   INNER PAGE HEADINGS
+============================================= */
+
+.trainer-page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    margin-bottom: 25px;
+}
+
+.trainer-page-heading h2 {
+    color: var(--text);
+
+    font-size: clamp(24px, 2.5vw, 30px);
+    font-weight: 800;
+
+    margin-bottom: 8px;
+}
+
+.trainer-page-heading p {
+    color: var(--muted);
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* =============================================
+   PRIMARY ACTION BUTTONS
+============================================= */
+
+.trainer-primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    flex-shrink: 0;
+
+    min-height: 44px;
+
+    padding: 12px 18px;
+
+    background: var(--primary);
+    color: #08282a;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    transition: var(--transition);
+}
+
+.trainer-primary-button svg {
+    width: 18px;
+    height: 18px;
+}
+
+.trainer-primary-button:not(:disabled):hover {
+    background: var(--primary-dark);
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 5px 20px rgba(32, 220, 204, 0.15);
+}
+
+.trainer-primary-button:disabled {
+    opacity: 0.45;
+}
+
+
+/* =============================================
+   SEARCH AND FILTERS
+============================================= */
+
+.trainer-filter-card {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    padding: 18px;
+
+    margin-bottom: 22px;
+}
+
+.trainer-search {
+    position: relative;
+
+    flex: 1;
+
+    min-width: 200px;
+}
+
+.trainer-search > svg {
+    position: absolute;
+
+    top: 50%;
+    left: 14px;
+
+    transform: translateY(-50%);
+
+    width: 18px;
+    height: 18px;
+
+    color: var(--muted);
+
+    pointer-events: none;
+}
+
+.trainer-search input {
+    width: 100%;
+    min-height: 45px;
+
+    padding: 12px 15px 12px 42px;
+
+    background: var(--input);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    outline: none;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: var(--transition);
+}
+
+.trainer-search input::placeholder {
+    color: var(--muted);
+}
+
+.trainer-search input:focus {
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 3px rgba(32, 220, 204, 0.06);
+}
+
+.trainer-select {
+    min-height: 45px;
+    min-width: 155px;
+
+    padding: 11px 35px 11px 14px;
+
+    background-color: var(--input);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    outline: none;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+
+    color-scheme: dark;
+
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+.trainer-select:focus {
+    border-color: var(--primary);
+}
+
+.trainer-select option {
+    background: var(--card);
+    color: var(--text);
+}
+
+.trainer-results-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 16px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* =============================================
+   CLIENTS GRID
+============================================= */
+
+.trainer-clients-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.trainer-clients-grid > .trainer-empty-state,
+.trainer-library-grid > .trainer-empty-state {
+    grid-column: 1 / -1;
+}
+
+.trainer-client-card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    min-width: 0;
+
+    padding: 22px;
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    transition: var(--transition);
+}
+
+.trainer-client-card:hover {
+    border-color: rgba(32, 220, 204, 0.3);
+}
+
+.trainer-client-card-header {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    min-width: 0;
+}
+
+.trainer-client-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 54px;
+    height: 54px;
+
+    flex-shrink: 0;
+
+    overflow: hidden;
+
+    background: var(--primary-soft);
+    color: var(--primary);
+
+    border: 1px solid rgba(32, 220, 204, 0.15);
+    border-radius: 50%;
+
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.trainer-client-avatar img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.trainer-client-card-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.trainer-client-card-info h3 {
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 800;
+
+    overflow-wrap: anywhere;
+
+    margin-bottom: 5px;
+}
+
+.trainer-client-card-info p {
+    color: var(--muted);
+
+    font-size: 11px;
+
+    overflow-wrap: anywhere;
+}
+
+.trainer-client-card-details {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 16px 0;
+
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.trainer-client-detail {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    font-size: 11px;
+}
+
+.trainer-client-detail span {
+    color: var(--muted);
+}
+
+.trainer-client-detail strong {
+    color: var(--text);
+
+    font-weight: 700;
+
+    text-align: right;
+}
+
+.trainer-client-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.trainer-client-card-actions .trainer-primary-button {
+    flex: 1;
+    min-width: 0;
+}
+
+.trainer-client-card-actions .secondary-button {
+    flex-shrink: 0;
+}
+
+
+/* =============================================
+   CLIENT STATUS BADGES
+============================================= */
+
+.trainer-status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    width: fit-content;
+
+    padding: 6px 9px;
+
+    border-radius: 6px;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.trainer-status-badge::before {
+    content: "";
+
+    width: 6px;
+    height: 6px;
+
+    flex-shrink: 0;
+
+    background: currentColor;
+
+    border-radius: 50%;
+}
+
+.trainer-status-badge.active {
+    color: var(--trainer-success);
+    background: rgba(67, 214, 160, 0.1);
+}
+
+.trainer-status-badge.pending {
+    color: var(--trainer-warning);
+    background: rgba(245, 185, 66, 0.1);
+}
+
+.trainer-status-badge.inactive {
+    color: var(--trainer-danger);
+    background: rgba(255, 105, 117, 0.1);
+}
+
+.trainer-status-badge.archived {
+    color: var(--muted);
+    background: rgba(141, 165, 175, 0.1);
+}
+
+
+/* =============================================
+   DASHBOARD CLIENT LIST
+============================================= */
+
+.trainer-client-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.trainer-client-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+
+    padding: 13px 0;
+
+    background: transparent;
+
+    border: none;
+    border-bottom: 1px solid var(--border);
+
+    text-align: left;
+}
+
+.trainer-client-row:last-child {
+    border-bottom: none;
+}
+
+.trainer-client-row .trainer-client-avatar {
+    width: 40px;
+    height: 40px;
+
+    font-size: 13px;
+}
+
+.trainer-client-row-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    flex: 1;
+    min-width: 0;
+}
+
+.trainer-client-row-info strong {
+    color: var(--text);
+
+    font-size: 12px;
+    font-weight: 800;
+
+    overflow-wrap: anywhere;
+}
+
+.trainer-client-row-info span {
+    color: var(--muted);
+
+    font-size: 10px;
+}
+
+.trainer-client-row > svg {
+    width: 17px;
+    height: 17px;
+
+    flex-shrink: 0;
+
+    color: var(--muted);
+}
+
+
+/* =============================================
+   EXERCISE LIBRARY
+============================================= */
+
+.trainer-library-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.trainer-exercise-card {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    overflow: hidden;
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    transition: var(--transition);
+}
+
+.trainer-exercise-card:hover {
+    border-color: rgba(32, 220, 204, 0.3);
+}
+
+.trainer-exercise-image {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    aspect-ratio: 16 / 10;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            135deg,
+            #17343d,
+            #102029
+        );
+}
+
+.trainer-exercise-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.trainer-exercise-image > svg {
+    width: 48px;
+    height: 48px;
+
+    color: rgba(32, 220, 204, 0.3);
+}
+
+.trainer-exercise-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 20px;
+}
+
+.trainer-exercise-body h3 {
+    color: var(--text);
+
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.trainer-exercise-body p {
+    color: var(--muted);
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.trainer-category-tag {
+    display: inline-flex;
+    align-items: center;
+
+    width: fit-content;
+
+    padding: 6px 10px;
+
+    color: var(--primary);
+    background: var(--primary-soft);
+
+    border-radius: 6px;
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+
+/* =============================================
+   TABLES
+============================================= */
+
+.trainer-table-wrapper {
+    width: 100%;
+
+    overflow-x: auto;
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+.trainer-table {
+    width: 100%;
+    min-width: 650px;
+
+    border-collapse: collapse;
+
+    text-align: left;
+}
+
+.trainer-table th {
+    padding: 17px 18px;
+
+    color: var(--muted);
+    background: var(--input);
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+
+    text-transform: uppercase;
+
+    white-space: nowrap;
+}
+
+.trainer-table td {
+    padding: 17px 18px;
+
+    color: var(--text);
+
+    border-bottom: 1px solid var(--border);
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.trainer-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.trainer-table tbody tr:hover {
+    background: var(--card-hover);
+}
+
+
+/* =============================================
+   CHAT LAYOUT
+============================================= */
+
+.trainer-chat-layout {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 18px;
+
+    min-height: 560px;
+}
+
+.trainer-chat-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    min-width: 0;
+
+    padding: 20px;
+}
+
+.trainer-chat-heading h3 {
+    color: var(--text);
+
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.trainer-chat-sidebar .trainer-search {
+    flex: 0 0 auto;
+
+    min-width: 0;
+}
+
+#conversationsList {
+    flex: 1;
+
+    min-height: 0;
+
+    overflow-y: auto;
+}
+
+.trainer-chat-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    min-height: 180px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+    text-align: center;
+}
+
+.trainer-chat-empty svg {
+    width: 32px;
+    height: 32px;
+
+    color: var(--primary);
+
+    opacity: 0.5;
+}
+
+.trainer-chat-content {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    min-height: 560px;
+
+    overflow: hidden;
+}
+
+.trainer-chat-content > .trainer-empty-state {
+    flex: 1;
+}
+
+
+/* =============================================
+   CONVERSATION ROWS
+============================================= */
+
+.trainer-conversation {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+
+    padding: 12px;
+
+    background: transparent;
+
+    border: 1px solid transparent;
+    border-radius: 11px;
+
+    text-align: left;
+
+    transition: var(--transition);
+}
+
+.trainer-conversation:hover,
+.trainer-conversation.active {
+    background: var(--primary-soft);
+
+    border-color: rgba(32, 220, 204, 0.12);
+}
+
+.trainer-conversation-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.trainer-conversation-info strong {
+    display: block;
+
+    color: var(--text);
+
+    font-size: 12px;
+    font-weight: 800;
+
+    margin-bottom: 6px;
+}
+
+.trainer-conversation-info p {
+    color: var(--muted);
+
+    font-size: 11px;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/* =============================================
+   TRAINER PROFILE
+============================================= */
+
+.trainer-layout #page-profile .profile-card,
+.trainer-layout #page-profile .profile-edit-card {
+    width: 100%;
+    max-width: 1000px;
+
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 20px;
+}
+
+.trainer-layout #page-profile .profile-cover {
+    background:
+        radial-gradient(
+            circle at 75% 30%,
+            rgba(32, 220, 204, 0.17),
+            transparent 45%
+        ),
+        linear-gradient(
+            135deg,
+            #15343e,
+            #102029
+        );
+}
+
+
+/* =============================================
+   APP INFORMATION
+============================================= */
+
+.trainer-app-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+
+    margin-top: 22px;
+    padding: 35px 20px;
+
+    text-align: center;
+}
+
+.trainer-app-info img {
+    width: 75px;
+    height: 75px;
+
+    object-fit: contain;
+
+    margin-bottom: 5px;
+}
+
+.trainer-app-info h3 {
+    color: var(--text);
+
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.trainer-app-info p {
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+.trainer-app-info > span {
+    color: var(--primary);
+    background: var(--primary-soft);
+
+    padding: 6px 12px;
+    margin-top: 8px;
+
+    border-radius: 6px;
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+
+/* =============================================
+   ACCESSIBILITY
+============================================= */
+
+.trainer-layout button:focus-visible,
+.trainer-layout input:focus-visible,
+.trainer-layout select:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+
+/* =============================================
+   LARGE DESKTOP
+============================================= */
+
+@media (min-width: 1600px) {
+
+    .trainer-layout .main-content {
+        max-width: 1600px;
+
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .trainer-welcome {
+        min-height: 240px;
+    }
+
+    .trainer-stat-card {
+        min-height: 180px;
+    }
+
+}
+
+
+/* =============================================
+   SMALLER DESKTOP
+============================================= */
+
+@media (max-width: 1350px) {
+
+    .trainer-quick-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .trainer-clients-grid,
+    .trainer-library-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .trainer-stat-card {
+        padding: 17px;
+    }
+
+}
+
+
+/* =============================================
+   TABLETS
+============================================= */
+
+@media (max-width: 1100px) {
+
+    .trainer-stats-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .trainer-dashboard-grid {
+        gap: 16px;
+    }
+
+    .trainer-panel {
+        padding: 18px;
+    }
+
+    .trainer-chat-layout {
+        grid-template-columns:
+            240px minmax(0, 1fr);
+    }
+
+}
+
+
+/* =============================================
+   MOBILE SIDEBAR
+============================================= */
+
+@media (max-width: 900px) {
+
+    .trainer-layout .sidebar-brand {
+        padding: 22px 18px;
+    }
+
+    .trainer-layout .sidebar-nav {
+        padding-bottom: 15px;
+    }
+
+    .trainer-layout .nav-item {
+        min-height: 46px;
+
+        font-size: 13px;
+    }
+
+    .trainer-layout .nav-group-title {
+        font-size: 10px;
+    }
+
+    .trainer-welcome {
+        min-height: 200px;
+
+        padding: 26px;
+    }
+
+    .trainer-welcome-decoration {
+        right: 25px;
+    }
+
+    .trainer-welcome-decoration svg {
+        width: 140px;
+        height: 140px;
+    }
+
+}
+
+
+/* =============================================
+   SMALL TABLETS
+============================================= */
+
+@media (max-width: 700px) {
+
+    .trainer-dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .trainer-chat-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .trainer-chat-sidebar {
+        min-height: 230px;
+    }
+
+    .trainer-chat-content {
+        min-height: 380px;
+    }
+
+    .trainer-page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .trainer-filter-card .trainer-search {
+        flex: 1 1 100%;
+    }
+
+    .trainer-filter-card .trainer-select {
+        flex: 1;
+        min-width: 0;
+    }
+
+}
+
+
+/* =============================================
+   MOBILE PHONES
+============================================= */
+
+@media (max-width: 600px) {
+
+    .trainer-welcome {
+        min-height: 185px;
+
+        padding: 20px;
+        margin-bottom: 18px;
+
+        border-radius: 16px;
+    }
+
+    .trainer-welcome-content {
+        max-width: 100%;
+    }
+
+    .trainer-welcome-label {
+        margin-bottom: 13px;
+
+        font-size: 8px;
+    }
+
+    .trainer-welcome h2 {
+        font-size: 25px;
+    }
+
+    .trainer-welcome p {
+        max-width: 95%;
+
+        font-size: 11px;
+    }
+
+    .trainer-welcome-date {
+        margin-top: 16px;
+
+        font-size: 10px;
+    }
+
+    .trainer-welcome-date svg {
+        width: 15px;
+        height: 15px;
+    }
+
+    .trainer-welcome-decoration {
+        right: 5px;
+        top: auto;
+        bottom: -15px;
+
+        transform: rotate(-15deg);
+    }
+
+    .trainer-welcome-decoration svg {
+        width: 110px;
+        height: 110px;
+    }
+
+
+    /* STATISTICS */
+
+    .trainer-stats-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+
+        margin-bottom: 23px;
+    }
+
+    .trainer-stat-card {
+        min-height: 140px;
+
+        gap: 10px;
+
+        padding: 14px;
+
+        border-radius: 13px;
+    }
+
+    .trainer-stat-icon {
+        width: 36px;
+        height: 36px;
+
+        border-radius: 9px;
+    }
+
+    .trainer-stat-icon svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .trainer-stat-label {
+        font-size: 7px;
+        letter-spacing: 0.3px;
+    }
+
+    .trainer-stat-value {
+        font-size: 27px;
+    }
+
+    .trainer-stat-description {
+        font-size: 10px;
+    }
+
+
+    /* QUICK ACTIONS */
+
+    .trainer-section-heading {
+        margin-bottom: 13px;
+    }
+
+    .trainer-section-heading h3 {
+        font-size: 16px;
+    }
+
+    .trainer-section-heading p {
+        font-size: 11px;
+    }
+
+    .trainer-quick-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+
+        margin-bottom: 22px;
+    }
+
+    .trainer-quick-action {
+        align-items: flex-start;
+        flex-direction: column;
+
+        min-height: 120px;
+
+        gap: 11px;
+
+        padding: 13px;
+
+        border-radius: 12px;
+    }
+
+    .trainer-quick-icon {
+        width: 36px;
+        height: 36px;
+
+        border-radius: 9px;
+    }
+
+    .trainer-quick-icon svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .trainer-quick-action strong {
+        font-size: 11px;
+    }
+
+    .trainer-quick-action span {
+        font-size: 10px;
+    }
+
+    .trainer-quick-action .quick-arrow {
+        display: none;
+    }
+
+
+    /* DASHBOARD PANELS */
+
+    .trainer-dashboard-grid {
+        gap: 14px;
+    }
+
+    .trainer-panel {
+        min-height: 270px;
+
+        padding: 16px;
+    }
+
+    .trainer-panel-header {
+        gap: 10px;
+
+        padding-bottom: 14px;
+    }
+
+    .trainer-panel-header h3 {
+        font-size: 14px;
+    }
+
+    .trainer-panel-header p {
+        font-size: 10px;
+    }
+
+    .trainer-text-button {
+        font-size: 10px;
+    }
+
+    .trainer-text-button svg {
+        width: 13px;
+        height: 13px;
+    }
+
+    .trainer-empty-state {
+        min-height: 210px;
+
+        padding: 25px 15px;
+    }
+
+    .trainer-empty-icon {
+        width: 55px;
+        height: 55px;
+
+        border-radius: 15px;
+    }
+
+    .trainer-empty-icon svg {
+        width: 25px;
+        height: 25px;
+    }
+
+    .trainer-empty-state h3,
+    .trainer-empty-state h4 {
+        font-size: 14px;
+    }
+
+    .trainer-empty-state p {
+        font-size: 11px;
+    }
+
+
+    /* INNER PAGES */
+
+    .trainer-page-heading {
+        gap: 15px;
+
+        margin-bottom: 18px;
+    }
+
+    .trainer-page-heading h2 {
+        font-size: 23px;
+    }
+
+    .trainer-page-heading p {
+        font-size: 12px;
+    }
+
+    .trainer-page-heading > .trainer-primary-button {
+        width: 100%;
+    }
+
+    .trainer-page-heading > .secondary-button {
+        width: 100%;
+    }
+
+
+    /* FILTERS */
+
+    .trainer-filter-card {
+        gap: 10px;
+
+        padding: 13px;
+
+        margin-bottom: 16px;
+    }
+
+    .trainer-search input {
+        min-height: 46px;
+
+        font-size: 16px;
+    }
+
+    .trainer-search input::placeholder {
+        font-size: 12px;
+    }
+
+    .trainer-select {
+        width: 100%;
+
+        min-height: 44px;
+
+        font-size: 16px;
+    }
+
+    .trainer-filter-card .trainer-select {
+        flex: 1 1 100%;
+    }
+
+
+    /* CLIENTS AND LIBRARY */
+
+    .trainer-clients-grid,
+    .trainer-library-grid {
+        grid-template-columns: 1fr;
+
+        gap: 13px;
+    }
+
+    .trainer-client-card {
+        padding: 18px;
+    }
+
+    .trainer-client-card-info h3 {
+        font-size: 14px;
+    }
+
+    .trainer-client-card-actions {
+        gap: 8px;
+    }
+
+
+    /* CHAT */
+
+    .trainer-chat-layout {
+        gap: 14px;
+    }
+
+    .trainer-chat-sidebar {
+        padding: 16px;
+    }
+
+    .trainer-chat-content {
+        min-height: 350px;
+    }
+
+
+    /* MOBILE NAVIGATION */
+
+    .trainer-mobile-nav .mobile-nav-item {
+        min-width: 0;
+
+        padding-left: 3px;
+        padding-right: 3px;
+    }
+
+    .trainer-mobile-nav .mobile-nav-item span {
+        font-size: 9px;
+    }
+
+}
+
+
+/* =============================================
+   SMALL MOBILE PHONES
+============================================= */
+
+@media (max-width: 360px) {
+
+    .trainer-welcome {
+        padding: 16px;
+    }
+
+    .trainer-welcome h2 {
+        font-size: 21px;
+    }
+
+    .trainer-stat-card {
+        min-height: 130px;
+
+        padding: 11px;
+    }
+
+    .trainer-stat-icon {
+        width: 31px;
+        height: 31px;
+    }
+
+    .trainer-stat-value {
+        font-size: 24px;
+    }
+
+    .trainer-stat-label {
+        font-size: 6px;
+    }
+
+    .trainer-stat-description {
+        font-size: 9px;
+    }
+
+    .trainer-quick-action {
+        padding: 11px;
+    }
+
+    .trainer-panel-header {
+        flex-wrap: wrap;
+    }
+
+    .trainer-mobile-nav .mobile-nav-item span {
+        font-size: 8px;
+    }
+
+}
+
+
+/* =============================================
+   REDUCED MOTION
+============================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .trainer-stat-card,
+    .trainer-quick-action,
+    .trainer-primary-button,
+    .trainer-client-card,
+    .trainer-exercise-card,
+    .trainer-conversation {
+        transition: none;
+    }
+
+    .trainer-stat-card:hover,
+    .trainer-quick-action:hover,
+    .trainer-primary-button:hover {
+        transform: none;
+    }
+
+}
