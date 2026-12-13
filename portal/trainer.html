@@ -16,7 +16,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/client.css">
-    <link rel="stylesheet" href="css/trainer.css">
+<link rel="stylesheet" href="css/trainer.css">
+<link rel="stylesheet" href="css/trainer-client-card.css">
+
 
     <script src="https://unpkg.com/lucide@0.468.0"></script>
 </head>
@@ -478,6 +480,1066 @@
                     </div>
 
                 </section>
+
+<!-- =====================================
+     CLIENT CARD
+====================================== -->
+
+<section class="page-section" id="page-client-card">
+
+    <!-- BACK NAVIGATION -->
+
+    <div class="client-card-navigation">
+        <button type="button" class="client-card-back"
+            id="backToClientsButton" data-page="clients">
+            <i data-lucide="arrow-left"></i>
+            Nazad na klijente
+        </button>
+
+        <span class="client-card-breadcrumb">
+            Moji klijenti / Karton klijenta
+        </span>
+    </div>
+
+    <!-- LOADING -->
+
+    <div class="panel-card client-card-loading"
+        id="clientCardLoading" hidden>
+        <div class="loading-spinner"></div>
+        <p>Učitavanje kartona klijenta...</p>
+    </div>
+
+    <!-- ERROR -->
+
+    <div class="panel-card client-card-error"
+        id="clientCardError" role="alert" hidden>
+        <i data-lucide="alert-circle"></i>
+        <h3>Karton nije dostupan</h3>
+        <p id="clientCardErrorMessage">
+            Nije moguće učitati podatke klijenta.
+        </p>
+        <button type="button" class="secondary-button"
+            id="retryClientCardButton">
+            <i data-lucide="refresh-cw"></i>
+            Pokušaj ponovo
+        </button>
+    </div>
+
+    <!-- CLIENT CARD CONTENT -->
+
+    <div id="clientCardContent" hidden>
+
+        <!-- CLIENT HEADER -->
+
+        <article class="panel-card client-card-header">
+
+            <div class="client-card-identity">
+
+                <div class="client-card-avatar"
+                    id="cardClientAvatar">K</div>
+
+                <div class="client-card-identity-info">
+
+                    <span class="client-card-eyebrow">
+                        KARTON KLIJENTA
+                    </span>
+
+                    <h2 id="cardClientName">Klijent</h2>
+
+                    <div class="client-card-meta">
+
+                        <span class="trainer-status-badge"
+                            id="cardClientStatus">—</span>
+
+                        <span id="cardClientSince">
+                            Početak saradnje: —
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="client-card-header-actions">
+
+                <button type="button" class="secondary-button"
+                    id="cardClientMessageButton" disabled>
+                    <i data-lucide="message-circle"></i>
+                    Poruka
+                </button>
+
+                <button type="button" class="secondary-button"
+                    id="cardClientManageButton" disabled>
+                    <i data-lucide="settings-2"></i>
+                    Upravljaj nalogom
+                </button>
+
+            </div>
+
+        </article>
+
+        <!-- CLIENT STATISTICS -->
+
+        <div class="client-card-stats">
+
+            <article class="panel-card client-card-stat">
+                <div class="client-card-stat-icon">
+                    <i data-lucide="scale"></i>
+                </div>
+                <span>Trenutna težina</span>
+                <strong id="cardCurrentWeight">—</strong>
+                <small>Poslednje merenje</small>
+            </article>
+
+            <article class="panel-card client-card-stat">
+                <div class="client-card-stat-icon">
+                    <i data-lucide="target"></i>
+                </div>
+                <span>Ciljana težina</span>
+                <strong id="cardTargetWeight">—</strong>
+                <small>Individualni cilj</small>
+            </article>
+
+            <article class="panel-card client-card-stat">
+                <div class="client-card-stat-icon">
+                    <i data-lucide="dumbbell"></i>
+                </div>
+                <span>Završeni treninzi</span>
+                <strong id="cardCompletedWorkouts">—</strong>
+                <small>Ukupan broj treninga</small>
+            </article>
+
+            <article class="panel-card client-card-stat">
+                <div class="client-card-stat-icon warning">
+                    <i data-lucide="calendar-clock"></i>
+                </div>
+                <span>Istek pretplate</span>
+                <strong id="cardSubscriptionExpiry">—</strong>
+                <small id="cardSubscriptionStatus">
+                    Status pretplate
+                </small>
+            </article>
+
+        </div>
+
+        <!-- CLIENT CARD TABS -->
+
+        <div class="client-card-tabs" role="tablist"
+            aria-label="Sekcije kartona klijenta">
+
+            <button type="button"
+                class="client-card-tab active"
+                id="cardTabOverview"
+                data-client-tab="overview"
+                role="tab"
+                aria-selected="true"
+                aria-controls="card-panel-overview">
+                <i data-lucide="layout-dashboard"></i>
+                Pregled
+            </button>
+
+            <button type="button"
+                class="client-card-tab"
+                id="cardTabTraining"
+                data-client-tab="training"
+                role="tab"
+                aria-selected="false"
+                aria-controls="card-panel-training"
+                tabindex="-1">
+                <i data-lucide="dumbbell"></i>
+                Trening
+            </button>
+
+            <button type="button"
+                class="client-card-tab"
+                id="cardTabNutrition"
+                data-client-tab="nutrition"
+                role="tab"
+                aria-selected="false"
+                aria-controls="card-panel-nutrition"
+                tabindex="-1">
+                <i data-lucide="utensils"></i>
+                Ishrana
+            </button>
+
+            <button type="button"
+                class="client-card-tab"
+                id="cardTabProgress"
+                data-client-tab="progress"
+                role="tab"
+                aria-selected="false"
+                aria-controls="card-panel-progress"
+                tabindex="-1">
+                <i data-lucide="chart-no-axes-combined"></i>
+                Napredak
+            </button>
+
+            <button type="button"
+                class="client-card-tab"
+                id="cardTabSubscription"
+                data-client-tab="subscription"
+                role="tab"
+                aria-selected="false"
+                aria-controls="card-panel-subscription"
+                tabindex="-1">
+                <i data-lucide="wallet"></i>
+                Pretplata
+            </button>
+
+            <button type="button"
+                class="client-card-tab"
+                id="cardTabNotes"
+                data-client-tab="notes"
+                role="tab"
+                aria-selected="false"
+                aria-controls="card-panel-notes"
+                tabindex="-1">
+                <i data-lucide="notebook-pen"></i>
+                Beleške
+            </button>
+
+        </div>
+
+        <!-- =====================================
+             OVERVIEW
+        ====================================== -->
+
+        <div class="client-card-panel active"
+            id="card-panel-overview"
+            role="tabpanel"
+            aria-labelledby="cardTabOverview">
+
+            <!-- PERSONAL INFORMATION -->
+
+            <article class="panel-card client-card-block">
+
+                <div class="client-card-block-heading">
+
+                    <div class="client-card-heading-info">
+                        <div class="client-card-heading-icon">
+                            <i data-lucide="user-round"></i>
+                        </div>
+                        <div>
+                            <h3>Lični podaci</h3>
+                            <p>Osnovne informacije o klijentu.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="client-card-information-grid">
+
+                    <div class="client-card-information">
+                        <span>Ime i prezime</span>
+                        <strong id="cardInfoFullName">—</strong>
+                    </div>
+
+                    <div class="client-card-information">
+                        <span>Broj telefona</span>
+                        <strong id="cardInfoPhone">—</strong>
+                    </div>
+
+                    <div class="client-card-information">
+                        <span>Datum registracije</span>
+                        <strong id="cardInfoRegistered">—</strong>
+                    </div>
+
+                    <div class="client-card-information">
+                        <span>Datum aktivacije</span>
+                        <strong id="cardInfoActivated">—</strong>
+                    </div>
+
+                    <div class="client-card-information">
+                        <span>Početak saradnje</span>
+                        <strong id="cardInfoAssigned">—</strong>
+                    </div>
+
+                    <div class="client-card-information">
+                        <span>Status naloga</span>
+                        <strong id="cardInfoStatus">—</strong>
+                    </div>
+
+                </div>
+
+            </article>
+
+            <!-- CLIENT DETAILS FORM -->
+
+            <article class="panel-card client-card-block">
+
+                <div class="client-card-block-heading">
+
+                    <div class="client-card-heading-info">
+                        <div class="client-card-heading-icon">
+                            <i data-lucide="clipboard-list"></i>
+                        </div>
+                        <div>
+                            <h3>Detaljni podaci i ciljevi</h3>
+                            <p>Individualni profil klijenta.</p>
+                        </div>
+                    </div>
+
+                    <button type="button"
+                        class="secondary-button"
+                        id="editClientDetailsButton" disabled>
+                        <i data-lucide="pencil"></i>
+                        Uredi podatke
+                    </button>
+
+                </div>
+
+                <form id="clientDetailsForm">
+
+                    <fieldset id="clientDetailsFields" disabled>
+
+                        <div class="client-card-form-section">
+                            <h4>
+                                <i data-lucide="user-round"></i>
+                                Osnovni podaci
+                            </h4>
+
+                            <div class="client-card-form-grid">
+
+                                <div class="client-card-form-group">
+                                    <label for="cardBirthDate">
+                                        Datum rođenja
+                                    </label>
+                                    <input type="date"
+                                        id="cardBirthDate"
+                                        name="birth_date">
+                                </div>
+
+                                <div class="client-card-form-group">
+                                    <label for="cardGender">Pol</label>
+                                    <select id="cardGender" name="gender">
+                                        <option value="">Nije uneto</option>
+                                        <option value="male">Muški</option>
+                                        <option value="female">Ženski</option>
+                                        <option value="other">Drugo</option>
+                                        <option value="not_specified">
+                                            Nije navedeno
+                                        </option>
+                                    </select>
+                                </div>
+
+                                <div class="client-card-form-group">
+                                    <label for="cardHeight">
+                                        Visina (cm)
+                                    </label>
+                                    <input type="number"
+                                        id="cardHeight"
+                                        name="height_cm"
+                                        min="0.01" max="300"
+                                        step="0.01"
+                                        placeholder="Nije uneto">
+                                </div>
+
+                                <div class="client-card-form-group">
+                                    <label for="cardInitialWeight">
+                                        Početna težina (kg)
+                                    </label>
+                                    <input type="number"
+                                        id="cardInitialWeight"
+                                        name="initial_weight_kg"
+                                        min="0.01" max="700"
+                                        step="0.01"
+                                        placeholder="Nije uneto">
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="client-card-form-section">
+
+                            <h4>
+                                <i data-lucide="target"></i>
+                                Ciljevi klijenta
+                            </h4>
+
+                            <div class="client-card-form-grid">
+
+                                <div class="client-card-form-group">
+                                    <label for="cardPrimaryGoal">
+                                        Glavni cilj
+                                    </label>
+                                    <select id="cardPrimaryGoal"
+                                        name="primary_goal">
+                                        <option value="">Izaberi cilj</option>
+                                        <option value="weight_loss">
+                                            Mršavljenje
+                                        </option>
+                                        <option value="muscle_gain">
+                                            Povećanje mišićne mase
+                                        </option>
+                                        <option value="body_recomposition">
+                                            Telesna rekompozicija
+                                        </option>
+                                        <option value="strength">
+                                            Povećanje snage
+                                        </option>
+                                        <option value="endurance">
+                                            Izdržljivost
+                                        </option>
+                                        <option value="general_fitness">
+                                            Opšta kondicija
+                                        </option>
+                                        <option value="maintenance">
+                                            Održavanje forme
+                                        </option>
+                                        <option value="other">Ostalo</option>
+                                    </select>
+                                </div>
+
+                                <div class="client-card-form-group">
+                                    <label for="cardTargetWeightInput">
+                                        Ciljana težina (kg)
+                                    </label>
+                                    <input type="number"
+                                        id="cardTargetWeightInput"
+                                        name="target_weight_kg"
+                                        min="0.01" max="700"
+                                        step="0.01"
+                                        placeholder="Nije uneto">
+                                </div>
+
+                                <div class="client-card-form-group full-width">
+                                    <label for="cardAdditionalGoals">
+                                        Dodatni ciljevi
+                                    </label>
+                                    <textarea id="cardAdditionalGoals"
+                                        name="additional_goals"
+                                        rows="3" maxlength="5000"
+                                        placeholder="Dodatni ciljevi klijenta..."></textarea>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="client-card-form-section">
+
+                            <h4>
+                                <i data-lucide="dumbbell"></i>
+                                Trening i aktivnost
+                            </h4>
+
+                            <div class="client-card-form-grid">
+
+                                <div class="client-card-form-group">
+                                    <label for="cardExperience">
+                                        Iskustvo
+                                    </label>
+                                    <select id="cardExperience"
+                                        name="experience_level">
+                                        <option value="">Nije uneto</option>
+                                        <option value="beginner">
+                                            Početnik
+                                        </option>
+                                        <option value="intermediate">
+                                            Srednji nivo
+                                        </option>
+                                        <option value="advanced">
+                                            Napredni nivo
+                                        </option>
+                                    </select>
+                                </div>
+
+                                <div class="client-card-form-group">
+                                    <label for="cardActivity">
+                                        Nivo aktivnosti
+                                    </label>
+                                    <select id="cardActivity"
+                                        name="activity_level">
+                                        <option value="">Nije uneto</option>
+                                        <option value="sedentary">
+                                            Sedentaran
+                                        </option>
+                                        <option value="light">
+                                            Nizak
+                                        </option>
+                                        <option value="moderate">
+                                            Umeren
+                                        </option>
+                                        <option value="high">
+                                            Visok
+                                        </option>
+                                        <option value="very_high">
+                                            Veoma visok
+                                        </option>
+                                    </select>
+                                </div>
+
+                                <div class="client-card-form-group">
+                                    <label for="cardWorkoutsPerWeek">
+                                        Treninzi nedeljno
+                                    </label>
+                                    <input type="number"
+                                        id="cardWorkoutsPerWeek"
+                                        name="workouts_per_week"
+                                        min="0" max="7" step="1"
+                                        placeholder="Nije uneto">
+                                </div>
+
+                                <div class="client-card-form-group">
+                                    <label for="cardTrainingLocation">
+                                        Mesto treninga
+                                    </label>
+                                    <select id="cardTrainingLocation"
+                                        name="training_location">
+                                        <option value="">Nije uneto</option>
+                                        <option value="gym">Teretana</option>
+                                        <option value="home">Kod kuće</option>
+                                        <option value="mixed">Kombinovano</option>
+                                        <option value="outdoor">Na otvorenom</option>
+                                        <option value="other">Ostalo</option>
+                                    </select>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="client-card-form-section">
+
+                            <h4>
+                                <i data-lucide="heart-pulse"></i>
+                                Zdravlje i ishrana
+                            </h4>
+
+                            <div class="client-card-privacy-info">
+                                <i data-lucide="lock"></i>
+                                <p>
+                                    Osetljivi podaci. Unosi samo neophodne
+                                    informacije uz odgovarajući pravni osnov.
+                                </p>
+                            </div>
+
+                            <div class="client-card-form-grid">
+
+                                <div class="client-card-form-group full-width">
+                                    <label for="cardHealthLimitations">
+                                        Zdravstvena ograničenja i povrede
+                                    </label>
+                                    <textarea id="cardHealthLimitations"
+                                        name="health_limitations"
+                                        rows="3" maxlength="5000"
+                                        placeholder="Relevantna ograničenja..."></textarea>
+                                </div>
+
+                                <div class="client-card-form-group full-width">
+                                    <label for="cardAllergies">
+                                        Alergije i intolerancije
+                                    </label>
+                                    <textarea id="cardAllergies"
+                                        name="allergies"
+                                        rows="3" maxlength="5000"
+                                        placeholder="Alergije i intolerancije..."></textarea>
+                                </div>
+
+                                <div class="client-card-form-group full-width">
+                                    <label for="cardDietaryPreferences">
+                                        Preferencije ishrane
+                                    </label>
+                                    <textarea id="cardDietaryPreferences"
+                                        name="dietary_preferences"
+                                        rows="3" maxlength="5000"
+                                        placeholder="Navike i način ishrane..."></textarea>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </fieldset>
+
+                    <div class="trainer-form-feedback"
+                        id="clientDetailsFeedback"
+                        role="status" aria-live="polite" hidden></div>
+
+                    <div class="client-card-form-actions"
+                        id="clientDetailsActions" hidden>
+
+                        <button type="button"
+                            class="secondary-button"
+                            id="cancelClientDetailsButton">
+                            Otkaži
+                        </button>
+
+                        <button type="submit"
+                            class="trainer-primary-button"
+                            id="saveClientDetailsButton">
+                            <i data-lucide="save"></i>
+                            Sačuvaj podatke
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </article>
+
+        </div>
+
+        <!-- =====================================
+             TRAINING
+        ====================================== -->
+
+        <div class="client-card-panel"
+            id="card-panel-training"
+            role="tabpanel"
+            aria-labelledby="cardTabTraining" hidden>
+
+            <article class="panel-card client-card-block">
+
+                <div class="client-card-block-heading">
+                    <div class="client-card-heading-info">
+                        <div class="client-card-heading-icon">
+                            <i data-lucide="dumbbell"></i>
+                        </div>
+                        <div>
+                            <h3>Planovi treninga</h3>
+                            <p>Individualni programi klijenta.</p>
+                        </div>
+                    </div>
+
+                    <button type="button"
+                        class="trainer-primary-button"
+                        id="cardAddTrainingButton" disabled>
+                        <i data-lucide="plus"></i>
+                        Novi plan
+                    </button>
+                </div>
+
+                <div id="cardTrainingPlansList">
+                    <div class="trainer-empty-state">
+                        <div class="trainer-empty-icon">
+                            <i data-lucide="dumbbell"></i>
+                        </div>
+                        <h3>Planovi treninga</h3>
+                        <p>Funkcionalnost će biti dostupna uskoro.</p>
+                    </div>
+                </div>
+
+            </article>
+
+        </div>
+
+        <!-- =====================================
+             NUTRITION
+        ====================================== -->
+
+        <div class="client-card-panel"
+            id="card-panel-nutrition"
+            role="tabpanel"
+            aria-labelledby="cardTabNutrition" hidden>
+
+            <article class="panel-card client-card-block">
+
+                <div class="client-card-block-heading">
+                    <div class="client-card-heading-info">
+                        <div class="client-card-heading-icon">
+                            <i data-lucide="utensils"></i>
+                        </div>
+                        <div>
+                            <h3>Planovi ishrane</h3>
+                            <p>Individualni jelovnici klijenta.</p>
+                        </div>
+                    </div>
+
+                    <button type="button"
+                        class="trainer-primary-button"
+                        id="cardAddNutritionButton" disabled>
+                        <i data-lucide="plus"></i>
+                        Novi plan
+                    </button>
+                </div>
+
+                <div id="cardNutritionPlansList">
+                    <div class="trainer-empty-state">
+                        <div class="trainer-empty-icon">
+                            <i data-lucide="utensils"></i>
+                        </div>
+                        <h3>Planovi ishrane</h3>
+                        <p>Funkcionalnost će biti dostupna uskoro.</p>
+                    </div>
+                </div>
+
+            </article>
+
+        </div>
+
+        <!-- =====================================
+             PROGRESS
+        ====================================== -->
+
+        <div class="client-card-panel"
+            id="card-panel-progress"
+            role="tabpanel"
+            aria-labelledby="cardTabProgress" hidden>
+
+            <!-- PROGRESS STATISTICS -->
+
+            <div class="client-card-stats">
+
+                <article class="panel-card client-card-stat">
+                    <div class="client-card-stat-icon">
+                        <i data-lucide="scale"></i>
+                    </div>
+                    <span>Početna težina</span>
+                    <strong id="progressInitialWeight">—</strong>
+                </article>
+
+                <article class="panel-card client-card-stat">
+                    <div class="client-card-stat-icon">
+                        <i data-lucide="scale"></i>
+                    </div>
+                    <span>Trenutna težina</span>
+                    <strong id="progressCurrentWeight">—</strong>
+                </article>
+
+                <article class="panel-card client-card-stat">
+                    <div class="client-card-stat-icon">
+                        <i data-lucide="activity"></i>
+                    </div>
+                    <span>Promena težine</span>
+                    <strong id="progressWeightChange">—</strong>
+                </article>
+
+                <article class="panel-card client-card-stat">
+                    <div class="client-card-stat-icon">
+                        <i data-lucide="target"></i>
+                    </div>
+                    <span>Ciljana težina</span>
+                    <strong id="progressTargetWeight">—</strong>
+                </article>
+
+            </div>
+
+            <!-- WEIGHT CHART -->
+
+            <article class="panel-card client-card-block">
+
+                <div class="client-card-block-heading">
+                    <div class="client-card-heading-info">
+                        <div class="client-card-heading-icon">
+                            <i data-lucide="chart-no-axes-combined"></i>
+                        </div>
+                        <div>
+                            <h3>Kretanje telesne težine</h3>
+                            <p>Grafički prikaz napretka.</p>
+                        </div>
+                    </div>
+
+                    <select class="trainer-select"
+                        id="cardProgressPeriod"
+                        aria-label="Period napretka">
+                        <option value="30">30 dana</option>
+                        <option value="90">3 meseca</option>
+                        <option value="180">6 meseci</option>
+                        <option value="365">Godinu dana</option>
+                        <option value="all">Sve</option>
+                    </select>
+                </div>
+
+                <div class="client-card-chart"
+                    id="cardWeightChart">
+
+                    <div class="trainer-empty-state">
+                        <div class="trainer-empty-icon">
+                            <i data-lucide="chart-no-axes-combined"></i>
+                        </div>
+                        <h3>Grafikon napretka</h3>
+                        <p>Grafikon će biti prikazan nakon unosa merenja.</p>
+                    </div>
+
+                </div>
+
+            </article>
+
+            <!-- MEASUREMENTS -->
+
+            <article class="panel-card client-card-block">
+
+                <div class="client-card-block-heading">
+                    <div class="client-card-heading-info">
+                        <div class="client-card-heading-icon">
+                            <i data-lucide="ruler"></i>
+                        </div>
+                        <div>
+                            <h3>Telesna merenja</h3>
+                            <p>Istorija težine i telesnih mera.</p>
+                        </div>
+                    </div>
+
+                    <button type="button"
+                        class="trainer-primary-button"
+                        id="addMeasurementButton" disabled>
+                        <i data-lucide="plus"></i>
+                        Novo merenje
+                    </button>
+                </div>
+
+                <div id="cardMeasurementsList">
+
+                    <div class="trainer-empty-state">
+                        <div class="trainer-empty-icon">
+                            <i data-lucide="ruler"></i>
+                        </div>
+                        <h3>Još nema merenja</h3>
+                        <p>Ovde će biti prikazana istorija merenja.</p>
+                    </div>
+
+                </div>
+
+            </article>
+
+            <!-- PROGRESS PHOTOS -->
+
+            <article class="panel-card client-card-block">
+
+                <div class="client-card-block-heading">
+                    <div class="client-card-heading-info">
+                        <div class="client-card-heading-icon">
+                            <i data-lucide="camera"></i>
+                        </div>
+                        <div>
+                            <h3>Fotografije napretka</h3>
+                            <p>Vizuelno praćenje rezultata.</p>
+                        </div>
+                    </div>
+
+                    <button type="button"
+                        class="trainer-primary-button"
+                        id="addProgressPhotoButton" disabled>
+                        <i data-lucide="camera"></i>
+                        Dodaj fotografiju
+                    </button>
+                </div>
+
+                <div class="client-card-privacy-info">
+                    <i data-lucide="lock"></i>
+                    <p>Fotografije nisu javno dostupne.</p>
+                </div>
+
+                <div class="client-card-photo-comparison">
+
+                    <div class="client-card-comparison-item">
+
+                        <span class="client-card-comparison-label">
+                            PRE
+                        </span>
+
+                        <div class="client-card-photo-preview"
+                            id="comparisonBeforePhoto">
+                            <i data-lucide="image-plus"></i>
+                            <span>Izaberi fotografiju</span>
+                        </div>
+
+                        <select class="trainer-select"
+                            id="comparisonBeforeSelect"
+                            aria-label="Fotografija pre">
+                            <option value="">Izaberi fotografiju</option>
+                        </select>
+
+                    </div>
+
+                    <div class="client-card-comparison-item">
+
+                        <span class="client-card-comparison-label">
+                            POSLE
+                        </span>
+
+                        <div class="client-card-photo-preview"
+                            id="comparisonAfterPhoto">
+                            <i data-lucide="image-plus"></i>
+                            <span>Izaberi fotografiju</span>
+                        </div>
+
+                        <select class="trainer-select"
+                            id="comparisonAfterSelect"
+                            aria-label="Fotografija posle">
+                            <option value="">Izaberi fotografiju</option>
+                        </select>
+
+                    </div>
+
+                </div>
+<div class="client-card-form-actions">
+    <button type="button"
+        class="secondary-button"
+        id="comparePhotosButton" disabled>
+        <i data-lucide="columns-2"></i>
+        Uporedi fotografije
+    </button>
+</div>
+
+                <div class="client-card-gallery-heading">
+
+                    <h4>Galerija fotografija</h4>
+
+                    <select class="trainer-select"
+                        id="cardPhotoTypeFilter"
+                        aria-label="Tip fotografije">
+                        <option value="all">Sve fotografije</option>
+                        <option value="front">Spreda</option>
+                        <option value="back">Otpozadi</option>
+                        <option value="left_side">Levi profil</option>
+                        <option value="right_side">Desni profil</option>
+                        <option value="other">Ostalo</option>
+                    </select>
+
+                </div>
+
+                <div class="client-card-photo-gallery"
+                    id="cardProgressPhotosList">
+
+                    <div class="trainer-empty-state">
+                        <div class="trainer-empty-icon">
+                            <i data-lucide="images"></i>
+                        </div>
+                        <h3>Još nema fotografija</h3>
+                        <p>Ovde će biti prikazane fotografije napretka.</p>
+                    </div>
+
+                </div>
+
+            </article>
+
+        </div>
+
+        <!-- =====================================
+             SUBSCRIPTION
+        ====================================== -->
+
+        <div class="client-card-panel"
+            id="card-panel-subscription"
+            role="tabpanel"
+            aria-labelledby="cardTabSubscription" hidden>
+
+            <article class="panel-card client-card-block">
+
+                <div class="client-card-block-heading">
+                    <div class="client-card-heading-info">
+                        <div class="client-card-heading-icon">
+                            <i data-lucide="wallet"></i>
+                        </div>
+                        <div>
+                            <h3>Pretplata klijenta</h3>
+                            <p>Trajanje saradnje i evidencija uplata.</p>
+                        </div>
+                    </div>
+
+                    <button type="button"
+                        class="trainer-primary-button"
+                        id="cardAddSubscriptionButton" disabled>
+                        <i data-lucide="plus"></i>
+                        Nova pretplata
+                    </button>
+                </div>
+
+                <div id="cardSubscriptionContent">
+                    <div class="trainer-empty-state">
+                        <div class="trainer-empty-icon">
+                            <i data-lucide="wallet"></i>
+                        </div>
+                        <h3>Evidencija pretplate</h3>
+                        <p>Funkcionalnost će biti dostupna uskoro.</p>
+                    </div>
+                </div>
+
+            </article>
+
+        </div>
+
+        <!-- =====================================
+             PRIVATE NOTES
+        ====================================== -->
+
+        <div class="client-card-panel"
+            id="card-panel-notes"
+            role="tabpanel"
+            aria-labelledby="cardTabNotes" hidden>
+
+            <article class="panel-card client-card-block">
+
+                <div class="client-card-block-heading">
+                    <div class="client-card-heading-info">
+                        <div class="client-card-heading-icon">
+                            <i data-lucide="notebook-pen"></i>
+                        </div>
+                        <div>
+                            <h3>Beleške trenera</h3>
+                            <p>Privatne beleške o klijentu.</p>
+                        </div>
+                    </div>
+
+                    <button type="button"
+                        class="trainer-primary-button"
+                        id="addClientNoteButton" disabled>
+                        <i data-lucide="plus"></i>
+                        Nova beleška
+                    </button>
+                </div>
+
+                <div class="client-card-privacy-info">
+                    <i data-lucide="lock"></i>
+                    <p>
+                        Beleške su privatne i nisu vidljive klijentu.
+                    </p>
+                </div>
+
+                <div class="client-card-notes-filters">
+
+                    <div class="trainer-search">
+                        <i data-lucide="search"></i>
+                        <input type="search"
+                            id="cardNotesSearch"
+                            placeholder="Pretraži beleške..."
+                            aria-label="Pretraži beleške">
+                    </div>
+
+                    <select class="trainer-select"
+                        id="cardNotesCategoryFilter"
+                        aria-label="Kategorija beleške">
+                        <option value="all">Sve kategorije</option>
+                        <option value="general">Opšte</option>
+                        <option value="training">Trening</option>
+                        <option value="nutrition">Ishrana</option>
+                        <option value="progress">Napredak</option>
+                        <option value="health">Zdravlje</option>
+                        <option value="consultation">Konsultacije</option>
+                        <option value="subscription">Pretplata</option>
+                        <option value="other">Ostalo</option>
+                    </select>
+
+                    <select class="trainer-select"
+                        id="cardNotesImportanceFilter"
+                        aria-label="Važnost beleške">
+                        <option value="all">Sve beleške</option>
+                        <option value="important">Važne</option>
+                        <option value="pinned">Zakačene</option>
+                    </select>
+
+                </div>
+
+                <div class="client-card-notes-list"
+                    id="cardClientNotesList">
+
+                    <div class="trainer-empty-state">
+                        <div class="trainer-empty-icon">
+                            <i data-lucide="notebook-pen"></i>
+                        </div>
+                        <h3>Još nema beležaka</h3>
+                        <p>Ovde će biti prikazane privatne beleške trenera.</p>
+                    </div>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
 
                 <!-- =====================================
                      TRAINING PLANS

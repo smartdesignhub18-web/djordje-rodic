@@ -1,0 +1,2086 @@
+
+/* ==================================================
+   RD COACHING - TRAINER CLIENT CARD
+   ================================================== */
+
+#page-client-card {
+    --cc-accent: #20dccc;
+    --cc-accent-soft: rgba(32, 220, 204, 0.09);
+    --cc-warning: #f4b860;
+    --cc-danger: #ff6975;
+    --cc-success: #43d6a0;
+
+    min-width: 0;
+    width: 100%;
+}
+
+#page-client-card *,
+#page-client-card *::before,
+#page-client-card *::after {
+    box-sizing: border-box;
+}
+
+#page-client-card [hidden] {
+    display: none !important;
+}
+
+#clientCardContent {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+}
+
+
+/* ==================================================
+   BACK NAVIGATION
+   ================================================== */
+
+.client-card-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.client-card-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.client-card-back:hover {
+    color: var(--cc-accent);
+    border-color: var(--cc-accent);
+    background: var(--cc-accent-soft);
+}
+
+.client-card-back svg {
+    width: 17px;
+    height: 17px;
+}
+
+.client-card-breadcrumb {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+
+/* ==================================================
+   LOADING AND ERROR
+   ================================================== */
+
+.client-card-loading,
+.client-card-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    min-height: 280px;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.client-card-loading p,
+.client-card-error p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.client-card-error > svg {
+    width: 42px;
+    height: 42px;
+    color: var(--cc-danger);
+}
+
+.client-card-error h3 {
+    margin: 0;
+    color: var(--text);
+    font-size: 19px;
+}
+
+.client-card-error .secondary-button {
+    width: auto;
+}
+
+
+/* ==================================================
+   CLIENT HEADER
+   ================================================== */
+
+.client-card-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 30px;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at top right,
+            rgba(32, 220, 204, 0.10),
+            transparent 65%
+        ),
+        var(--card);
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+}
+
+.client-card-identity {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    min-width: 0;
+}
+
+.client-card-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 94px;
+    height: 94px;
+
+    border-radius: 24px;
+    border: 2px solid rgba(32, 220, 204, 0.25);
+
+    background: linear-gradient(
+        145deg,
+        #19494e,
+        #153039
+    );
+
+    color: var(--cc-accent);
+    font-size: 32px;
+    font-weight: 800;
+    overflow: hidden;
+}
+
+.client-card-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.client-card-identity-info {
+    min-width: 0;
+}
+
+.client-card-eyebrow {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--cc-accent);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+}
+
+.client-card-identity-info h2 {
+    margin: 0 0 12px;
+    color: var(--text);
+    font-size: clamp(23px, 3vw, 32px);
+    font-weight: 800;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.client-card-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 15px;
+}
+
+#cardClientSince {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.client-card-header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.client-card-header-actions button {
+    width: auto;
+    min-height: 42px;
+    white-space: nowrap;
+}
+
+
+/* ==================================================
+   STATISTICS
+   ================================================== */
+
+.client-card-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    min-width: 0;
+}
+
+.client-card-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+    min-width: 0;
+    min-height: 170px;
+    padding: 20px;
+    border-radius: 16px;
+    transition: border-color 0.2s ease;
+}
+
+.client-card-stat:hover {
+    border-color: rgba(32, 220, 204, 0.3);
+}
+
+.client-card-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 3px;
+    border-radius: 12px;
+    background: var(--cc-accent-soft);
+    color: var(--cc-accent);
+}
+
+.client-card-stat-icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+.client-card-stat-icon.warning {
+    background: rgba(244, 184, 96, 0.10);
+    color: var(--cc-warning);
+}
+
+.client-card-stat > span {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.client-card-stat > strong {
+    color: var(--text);
+    font-size: clamp(22px, 2.4vw, 29px);
+    font-weight: 800;
+    line-height: 1.25;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.client-card-stat > small {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.client-card-stat .positive {
+    color: var(--cc-success);
+}
+
+.client-card-stat .negative {
+    color: var(--cc-danger);
+}
+
+
+/* ==================================================
+   CLIENT CARD TABS
+   ================================================== */
+
+.client-card-tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px;
+
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--card);
+
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+}
+
+.client-card-tabs::-webkit-scrollbar {
+    height: 4px;
+}
+
+.client-card-tabs::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 10px;
+}
+
+.client-card-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 0 auto;
+    gap: 9px;
+
+    min-height: 46px;
+    padding: 12px 17px;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    background: transparent;
+    color: var(--muted);
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.client-card-tab svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+.client-card-tab:hover {
+    background: var(--card-hover);
+    color: var(--text);
+}
+
+.client-card-tab.active,
+.client-card-tab[aria-selected="true"] {
+    background: var(--cc-accent-soft);
+    border-color: rgba(32, 220, 204, 0.18);
+    color: var(--cc-accent);
+}
+
+.client-card-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+}
+
+.client-card-panel:not(.active) {
+    display: none;
+}
+
+
+/* ==================================================
+   CONTENT BLOCKS
+   ================================================== */
+
+.client-card-block {
+    min-width: 0;
+    padding: 25px;
+    border-radius: 18px;
+}
+
+.client-card-block-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.client-card-heading-info {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+}
+
+.client-card-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+
+    background: var(--cc-accent-soft);
+    color: var(--cc-accent);
+}
+
+.client-card-heading-icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+.client-card-heading-info h3 {
+    margin: 0 0 5px;
+    color: var(--text);
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.client-card-heading-info p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.client-card-block-heading > button {
+    width: auto;
+    flex-shrink: 0;
+}
+
+.client-card-block-heading > select {
+    width: auto;
+    min-width: 130px;
+}
+
+
+/* ==================================================
+   PERSONAL INFORMATION
+   ================================================== */
+
+.client-card-information-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.client-card-information {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    padding: 17px;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--input);
+}
+
+.client-card-information span {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.client-card-information strong {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==================================================
+   CLIENT DETAILS FORM
+   ================================================== */
+
+#clientDetailsForm {
+    width: 100%;
+    min-width: 0;
+}
+
+#clientDetailsFields {
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+}
+
+.client-card-form-section {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.client-card-form-section:first-child {
+    padding-top: 0;
+}
+
+.client-card-form-section:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.client-card-form-section h4 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 19px;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.client-card-form-section h4 svg {
+    width: 17px;
+    height: 17px;
+    color: var(--cc-accent);
+}
+
+.client-card-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.client-card-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.client-card-form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.client-card-form-group label {
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.client-card-form-group input,
+.client-card-form-group select,
+.client-card-form-group textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 12px 14px;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+
+    background: var(--input);
+    color: var(--text);
+
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    color-scheme: dark;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.client-card-form-group input::placeholder,
+.client-card-form-group textarea::placeholder {
+    color: var(--muted);
+    opacity: 0.75;
+}
+
+.client-card-form-group select {
+    cursor: pointer;
+}
+
+.client-card-form-group select option {
+    background: var(--card);
+    color: var(--text);
+}
+
+.client-card-form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.client-card-form-group input:focus,
+.client-card-form-group select:focus,
+.client-card-form-group textarea:focus {
+    border-color: var(--cc-accent);
+    box-shadow: 0 0 0 3px var(--cc-accent-soft);
+}
+
+#clientDetailsFields:disabled input,
+#clientDetailsFields:disabled select,
+#clientDetailsFields:disabled textarea {
+    opacity: 1;
+    cursor: default;
+    color: var(--muted);
+    -webkit-text-fill-color: var(--muted);
+    background: rgba(12, 25, 32, 0.55);
+    border-color: var(--border);
+}
+
+#clientDetailsFields:disabled textarea {
+    resize: none;
+}
+
+.client-card-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.client-card-form-actions button {
+    width: auto;
+    min-height: 44px;
+}
+
+#clientDetailsFeedback {
+    margin-top: 20px;
+}
+
+
+/* ==================================================
+   PRIVACY INFORMATION
+   ================================================== */
+
+.client-card-privacy-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    padding: 13px 15px;
+    margin-bottom: 20px;
+
+    border: 1px solid rgba(32, 220, 204, 0.15);
+    border-radius: 10px;
+    background: var(--cc-accent-soft);
+}
+
+.client-card-privacy-info svg {
+    flex-shrink: 0;
+    width: 17px;
+    height: 17px;
+    margin-top: 2px;
+    color: var(--cc-accent);
+}
+
+.client-card-privacy-info p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+/* ==================================================
+   WEIGHT CHART
+   ================================================== */
+
+.client-card-chart {
+    position: relative;
+    min-width: 0;
+    min-height: 280px;
+    padding: 18px;
+
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--input);
+
+    overflow: hidden;
+}
+
+.client-card-chart > canvas {
+    display: block;
+    max-width: 100%;
+    max-height: 320px;
+}
+
+.client-card-chart > svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.client-card-chart .trainer-empty-state {
+    min-height: 240px;
+}
+
+
+/* ==================================================
+   MEASUREMENTS
+   ================================================== */
+
+#cardMeasurementsList {
+    min-width: 0;
+}
+
+.client-card-measurements-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.client-card-measurement {
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--input);
+}
+
+.client-card-measurement-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.client-card-measurement-date {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.client-card-measurement-date svg {
+    width: 16px;
+    height: 16px;
+    color: var(--cc-accent);
+}
+
+.client-card-measurement-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.client-card-measurement-value {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 13px;
+    border-radius: 10px;
+    background: var(--card);
+    min-width: 0;
+}
+
+.client-card-measurement-value span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.client-card-measurement-value strong {
+    color: var(--text);
+    font-size: 17px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.client-card-measurement-notes {
+    margin: 16px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.client-card-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.client-card-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    font-size: 13px;
+    text-align: left;
+}
+
+.client-card-table th,
+.client-card-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+.client-card-table th {
+    background: var(--input);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.client-card-table td {
+    color: var(--text);
+}
+
+.client-card-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.client-card-table tbody tr:hover {
+    background: var(--cc-accent-soft);
+}
+
+
+/* ==================================================
+   SHARED ITEM ACTIONS
+   ================================================== */
+
+.client-card-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.client-card-icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+    padding: 8px;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    background: var(--card);
+    color: var(--muted);
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.client-card-icon-button svg {
+    width: 16px;
+    height: 16px;
+}
+
+.client-card-icon-button:hover,
+.client-card-icon-button.active {
+    border-color: var(--cc-accent);
+    color: var(--cc-accent);
+    background: var(--cc-accent-soft);
+}
+
+.client-card-icon-button.danger:hover {
+    border-color: var(--cc-danger);
+    color: var(--cc-danger);
+    background: rgba(255, 105, 117, 0.08);
+}
+
+
+/* ==================================================
+   PROGRESS PHOTO COMPARISON
+   ================================================== */
+
+.client-card-photo-comparison {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+
+    padding: 20px;
+    margin-bottom: 28px;
+
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--input);
+}
+
+.client-card-comparison-item {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.client-card-comparison-label {
+    display: block;
+    padding: 5px;
+    color: var(--cc-accent);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    text-align: center;
+}
+
+.client-card-photo-preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    max-height: 450px;
+    padding: 15px;
+
+    border: 1px dashed var(--border);
+    border-radius: 13px;
+
+    background: var(--card);
+    color: var(--muted);
+    overflow: hidden;
+}
+
+.client-card-photo-preview svg {
+    width: 36px;
+    height: 36px;
+    opacity: 0.7;
+}
+
+.client-card-photo-preview span {
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.client-card-photo-preview:has(img) {
+    padding: 0;
+    border-style: solid;
+}
+
+.client-card-photo-preview img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.client-card-comparison-item select {
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* ==================================================
+   PHOTO GALLERY
+   ================================================== */
+
+.client-card-gallery-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.client-card-gallery-heading h4 {
+    margin: 0;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.client-card-gallery-heading select {
+    width: auto;
+    min-width: 160px;
+}
+
+.client-card-photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.client-card-photo-gallery > .trainer-empty-state {
+    grid-column: 1 / -1;
+}
+
+.client-card-photo-item {
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--input);
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+}
+
+.client-card-photo-item:hover {
+    border-color: rgba(32, 220, 204, 0.35);
+}
+
+.client-card-photo-image {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    padding: 0;
+
+    border: none;
+    background: #09141b;
+    color: var(--muted);
+    overflow: hidden;
+}
+
+button.client-card-photo-image {
+    cursor: zoom-in;
+}
+
+.client-card-photo-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.client-card-photo-image > svg {
+    width: 30px;
+    height: 30px;
+}
+
+.client-card-photo-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 13px;
+}
+
+.client-card-photo-type {
+    align-self: flex-start;
+    padding: 5px 9px;
+    border-radius: 6px;
+    background: var(--cc-accent-soft);
+    color: var(--cc-accent);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.client-card-photo-date {
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.client-card-photo-notes {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.client-card-photo-body .client-card-item-actions {
+    justify-content: flex-end;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+}
+
+
+/* ==================================================
+   PRIVATE NOTES
+   ================================================== */
+
+.client-card-notes-filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 180px 160px;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.client-card-notes-filters .trainer-search,
+.client-card-notes-filters .trainer-select {
+    width: 100%;
+    min-width: 0;
+}
+
+.client-card-notes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.client-card-note {
+    position: relative;
+    min-width: 0;
+    padding: 20px;
+
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--input);
+}
+
+.client-card-note.pinned {
+    border-color: rgba(32, 220, 204, 0.35);
+}
+
+.client-card-note.important {
+    border-left: 3px solid var(--cc-warning);
+}
+
+.client-card-note-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.client-card-note-title {
+    min-width: 0;
+    flex: 1;
+}
+
+.client-card-note-title h4 {
+    margin: 0 0 9px;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.client-card-note-badges {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.client-card-note-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: var(--cc-accent-soft);
+    color: var(--cc-accent);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.client-card-note-badge svg {
+    width: 12px;
+    height: 12px;
+}
+
+.client-card-note-badge.warning {
+    background: rgba(244, 184, 96, 0.10);
+    color: var(--cc-warning);
+}
+
+.client-card-note-content {
+    margin: 0;
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.client-card-note-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    padding-top: 14px;
+    margin-top: 17px;
+
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 11px;
+}
+
+
+/* ==================================================
+   EMPTY STATES
+   ================================================== */
+
+#page-client-card .trainer-empty-state {
+    width: 100%;
+    min-width: 0;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+#page-client-card .trainer-empty-state h3 {
+    font-size: 15px;
+}
+
+#page-client-card .trainer-empty-state p {
+    max-width: 380px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* ==================================================
+   CLIENT CARD MODALS
+   Prepared for measurements, notes and photos
+   ================================================== */
+
+.client-card-modal {
+    width: 100%;
+    max-width: 720px;
+}
+
+.client-card-modal .trainer-modal-body {
+    min-width: 0;
+}
+
+.client-card-modal .client-card-form-grid {
+    gap: 16px;
+}
+
+.client-card-modal-section {
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.client-card-modal-section:last-child {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: none;
+}
+
+.client-card-modal-section h4 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 17px;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.client-card-modal-section h4 svg {
+    width: 17px;
+    height: 17px;
+    color: var(--cc-accent);
+}
+
+
+/* ==================================================
+   PHOTO UPLOAD
+   ================================================== */
+
+.client-card-upload-area {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 190px;
+    padding: 25px;
+
+    border: 2px dashed var(--border);
+    border-radius: 14px;
+
+    background: var(--input);
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.client-card-upload-area:hover,
+.client-card-upload-area.dragging {
+    border-color: var(--cc-accent);
+    background: var(--cc-accent-soft);
+}
+
+.client-card-upload-area > svg {
+    width: 34px;
+    height: 34px;
+    color: var(--cc-accent);
+}
+
+.client-card-upload-area strong {
+    color: var(--text);
+    font-size: 14px;
+}
+
+.client-card-upload-area span {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.client-card-upload-preview {
+    width: 100%;
+    max-height: 360px;
+    margin-top: 15px;
+    border-radius: 12px;
+    background: var(--input);
+    overflow: hidden;
+}
+
+.client-card-upload-preview img {
+    display: block;
+    width: 100%;
+    max-height: 360px;
+    object-fit: contain;
+}
+
+.client-card-upload-progress {
+    height: 6px;
+    margin-top: 15px;
+    border-radius: 10px;
+    background: var(--border);
+    overflow: hidden;
+}
+
+.client-card-upload-progress-bar {
+    height: 100%;
+    width: 0;
+    border-radius: 10px;
+    background: var(--cc-accent);
+    transition: width 0.3s ease;
+}
+
+
+/* ==================================================
+   PHOTO LIGHTBOX
+   ================================================== */
+
+.client-card-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 4000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px;
+    background: rgba(0, 0, 0, 0.92);
+    backdrop-filter: blur(8px);
+}
+
+.client-card-lightbox[hidden] {
+    display: none !important;
+}
+
+.client-card-lightbox-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    max-width: 1000px;
+    max-height: 90dvh;
+    min-height: 0;
+}
+
+.client-card-lightbox-content img {
+    display: block;
+    max-width: 100%;
+    max-height: 78dvh;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.client-card-lightbox-caption {
+    color: #ffffff;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.client-card-lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.client-card-lightbox-close svg {
+    width: 22px;
+    height: 22px;
+}
+
+
+/* ==================================================
+   CHECKBOXES
+   ================================================== */
+
+.client-card-checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.client-card-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--input);
+
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.client-card-checkbox input {
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    accent-color: var(--cc-accent);
+}
+
+
+/* ==================================================
+   ACCESSIBILITY
+   ================================================== */
+
+#page-client-card button:disabled,
+.client-card-modal button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+#page-client-card button:focus-visible,
+#page-client-card select:focus-visible,
+.client-card-modal button:focus-visible,
+.client-card-lightbox button:focus-visible {
+    outline: 2px solid var(--cc-accent, #20dccc);
+    outline-offset: 3px;
+}
+
+
+/* ==================================================
+   RESPONSIVE - SMALLER DESKTOP
+   ================================================== */
+
+@media (max-width: 1350px) {
+
+    .client-card-header {
+        padding: 24px;
+    }
+
+    .client-card-header-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .client-card-tab {
+        padding: 11px 14px;
+        font-size: 12px;
+    }
+
+    .client-card-photo-gallery {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .client-card-notes-filters {
+        grid-template-columns: minmax(0, 1fr) 155px 145px;
+    }
+
+}
+
+
+/* ==================================================
+   RESPONSIVE - TABLET
+   ================================================== */
+
+@media (max-width: 1100px) {
+
+    .client-card-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .client-card-information-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .client-card-header {
+        flex-wrap: wrap;
+    }
+
+    .client-card-header-actions {
+        flex-direction: row;
+        justify-content: flex-start;
+        width: 100%;
+    }
+
+    .client-card-measurement-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .client-card-notes-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .client-card-notes-filters .trainer-search {
+        grid-column: 1 / -1;
+    }
+
+}
+
+
+/* ==================================================
+   RESPONSIVE - MOBILE NAVIGATION
+   ================================================== */
+
+@media (max-width: 900px) {
+
+    #clientCardContent {
+        gap: 18px;
+    }
+
+    .client-card-panel {
+        gap: 18px;
+    }
+
+    .client-card-navigation {
+        margin-bottom: 18px;
+    }
+
+    .client-card-tabs {
+        position: sticky;
+        top: calc(var(--header-height, 85px) + 8px);
+        z-index: 20;
+    }
+
+    .client-card-tab {
+        flex: 0 0 auto;
+    }
+
+    .client-card-block {
+        padding: 20px;
+    }
+
+    .client-card-form-group input,
+    .client-card-form-group select,
+    .client-card-form-group textarea {
+        font-size: 16px;
+    }
+
+}
+
+
+/* ==================================================
+   RESPONSIVE - PHONE
+   ================================================== */
+
+@media (max-width: 600px) {
+
+    #clientCardContent {
+        gap: 15px;
+    }
+
+    .client-card-panel {
+        gap: 15px;
+    }
+
+    .client-card-navigation {
+        margin-bottom: 15px;
+    }
+
+    .client-card-breadcrumb {
+        display: none;
+    }
+
+    .client-card-back {
+        min-height: 39px;
+        padding: 9px 13px;
+        font-size: 12px;
+    }
+
+    /* Client header */
+
+    .client-card-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+        padding: 20px 16px;
+        border-radius: 16px;
+    }
+
+    .client-card-identity {
+        gap: 14px;
+    }
+
+    .client-card-avatar {
+        width: 70px;
+        height: 70px;
+        border-radius: 18px;
+        font-size: 25px;
+    }
+
+    .client-card-eyebrow {
+        font-size: 9px;
+        letter-spacing: 1.2px;
+        margin-bottom: 5px;
+    }
+
+    .client-card-identity-info h2 {
+        margin-bottom: 8px;
+        font-size: 21px;
+    }
+
+    .client-card-meta {
+        gap: 7px;
+    }
+
+    #cardClientSince {
+        width: 100%;
+        font-size: 11px;
+    }
+
+    .client-card-header-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .client-card-header-actions button {
+        width: 100%;
+        min-width: 0;
+        min-height: 42px;
+        padding: 10px 7px;
+        font-size: 11px;
+        white-space: normal;
+    }
+
+    .client-card-header-actions button svg {
+        width: 15px;
+        height: 15px;
+        flex-shrink: 0;
+    }
+
+    /* Statistics */
+
+    .client-card-stats {
+        gap: 10px;
+    }
+
+    .client-card-stat {
+        min-height: 140px;
+        padding: 14px;
+        gap: 7px;
+        border-radius: 13px;
+    }
+
+    .client-card-stat-icon {
+        width: 35px;
+        height: 35px;
+        border-radius: 10px;
+    }
+
+    .client-card-stat-icon svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .client-card-stat > span {
+        font-size: 11px;
+    }
+
+    .client-card-stat > strong {
+        font-size: 22px;
+    }
+
+    .client-card-stat > small {
+        font-size: 10px;
+    }
+
+    /* Tabs */
+
+    .client-card-tabs {
+        padding: 5px;
+        gap: 4px;
+        border-radius: 11px;
+    }
+
+    .client-card-tab {
+        min-height: 41px;
+        padding: 10px 13px;
+        gap: 7px;
+        font-size: 12px;
+    }
+
+    .client-card-tab svg {
+        width: 15px;
+        height: 15px;
+    }
+
+    /* Content blocks */
+
+    .client-card-block {
+        padding: 16px;
+        border-radius: 15px;
+    }
+
+    .client-card-block-heading {
+        align-items: flex-start;
+        gap: 14px;
+        margin-bottom: 19px;
+    }
+
+    .client-card-heading-info {
+        gap: 10px;
+    }
+
+    .client-card-heading-icon {
+        width: 37px;
+        height: 37px;
+        border-radius: 10px;
+    }
+
+    .client-card-heading-icon svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .client-card-heading-info h3 {
+        font-size: 15px;
+    }
+
+    .client-card-heading-info p {
+        font-size: 11px;
+    }
+
+    .client-card-block-heading > button {
+        width: 100%;
+        min-height: 43px;
+    }
+
+    .client-card-block-heading > select {
+        width: 100%;
+    }
+
+    /* Personal information */
+
+    .client-card-information-grid {
+        gap: 9px;
+    }
+
+    .client-card-information {
+        padding: 12px;
+        gap: 6px;
+        border-radius: 10px;
+    }
+
+    .client-card-information span {
+        font-size: 10px;
+    }
+
+    .client-card-information strong {
+        font-size: 12px;
+    }
+
+    /* Forms */
+
+    .client-card-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .client-card-form-section {
+        padding: 20px 0;
+    }
+
+    .client-card-form-section h4 {
+        font-size: 13px;
+        margin-bottom: 16px;
+    }
+
+    .client-card-form-group input,
+    .client-card-form-group select,
+    .client-card-form-group textarea {
+        min-height: 46px;
+        font-size: 16px;
+    }
+
+    .client-card-form-actions {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+        gap: 9px;
+    }
+
+    .client-card-form-actions button {
+        width: 100%;
+        padding: 11px 8px;
+        font-size: 12px;
+    }
+
+    /* Charts and measurements */
+
+    .client-card-chart {
+        min-height: 220px;
+        padding: 10px;
+    }
+
+    .client-card-chart .trainer-empty-state {
+        min-height: 200px;
+    }
+
+    .client-card-measurement {
+        padding: 13px;
+    }
+
+    .client-card-measurement-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .client-card-measurement-value {
+        padding: 11px;
+    }
+
+    .client-card-measurement-value strong {
+        font-size: 15px;
+    }
+
+    /* Photo comparison */
+
+    .client-card-photo-comparison {
+        gap: 10px;
+        padding: 10px;
+        margin-bottom: 23px;
+        border-radius: 12px;
+    }
+
+    .client-card-comparison-item {
+        gap: 9px;
+    }
+
+    .client-card-photo-preview {
+        gap: 8px;
+        padding: 8px;
+        border-radius: 9px;
+    }
+
+    .client-card-photo-preview svg {
+        width: 27px;
+        height: 27px;
+    }
+
+    .client-card-photo-preview span {
+        font-size: 10px;
+    }
+
+    .client-card-comparison-label {
+        font-size: 10px;
+    }
+
+    .client-card-comparison-item select {
+        padding: 10px 6px;
+        font-size: 12px;
+    }
+
+    /* Gallery */
+
+    .client-card-gallery-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .client-card-gallery-heading select {
+        width: 100%;
+    }
+
+    .client-card-photo-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .client-card-photo-body {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .client-card-photo-type {
+        font-size: 9px;
+    }
+
+    .client-card-photo-date {
+        font-size: 11px;
+    }
+
+    .client-card-photo-notes {
+        font-size: 11px;
+    }
+
+    /* Notes */
+
+    .client-card-notes-filters {
+        gap: 8px;
+    }
+
+    .client-card-notes-filters select {
+        font-size: 12px;
+        padding-left: 8px;
+    }
+
+    .client-card-note {
+        padding: 14px;
+    }
+
+    .client-card-note-title h4 {
+        font-size: 14px;
+    }
+
+    .client-card-note-content {
+        font-size: 12px;
+    }
+
+    .client-card-note-header {
+        gap: 10px;
+    }
+
+    .client-card-icon-button {
+        width: 34px;
+        height: 34px;
+    }
+
+    /* Modals and photo viewer */
+
+    .client-card-modal .client-card-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .client-card-lightbox {
+        padding: 15px;
+    }
+
+    .client-card-lightbox-close {
+        top: 15px;
+        right: 15px;
+    }
+
+    .client-card-upload-area {
+        min-height: 160px;
+        padding: 18px;
+    }
+
+    #page-client-card .trainer-empty-state {
+        padding: 25px 12px;
+    }
+
+}
+
+
+/* ==================================================
+   RESPONSIVE - SMALL PHONES
+   ================================================== */
+
+@media (max-width: 360px) {
+
+    .client-card-header {
+        padding: 16px 12px;
+    }
+
+    .client-card-avatar {
+        width: 58px;
+        height: 58px;
+        font-size: 21px;
+    }
+
+    .client-card-identity-info h2 {
+        font-size: 18px;
+    }
+
+    .client-card-stat {
+        padding: 11px;
+    }
+
+    .client-card-stat > strong {
+        font-size: 19px;
+    }
+
+    .client-card-block {
+        padding: 13px;
+    }
+
+    .client-card-information-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .client-card-notes-filters {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .client-card-photo-comparison {
+        gap: 7px;
+        padding: 8px;
+    }
+
+}
+
+
+/* ==================================================
+   REDUCED MOTION
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #page-client-card *,
+    #page-client-card *::before,
+    #page-client-card *::after,
+    .client-card-modal *,
+    .client-card-lightbox * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+}

@@ -1,7 +1,35 @@
 
 import { supabase } from "./supabase.js";
 import { initializeTrainerClients } from "./trainer-clients.js";
+import {
+    initializeTrainerClientCard,
+    openClientCard,
+    closeClientCard,
+    getSelectedClient,
+    getActiveClientTab,
+    isClientCardSaving
+} from "./trainer-client-card.js";
 
+import {
+    initializeTrainerClientMeasurements,
+    loadClientMeasurements,
+    resetClientMeasurements,
+    isMeasurementSaving
+} from "./trainer-client-measurements.js";
+
+import {
+    initializeTrainerClientNotes,
+    loadClientNotes,
+    resetClientNotes,
+    isClientNoteSaving
+} from "./trainer-client-notes.js";
+
+import {
+    initializeTrainerClientPhotos,
+    loadClientPhotos,
+    resetClientPhotos,
+    isClientPhotoSaving
+} from "./trainer-client-photos.js";
 // =============================================
 // RĐ COACHING - TRAINER PORTAL
 // Smart Design Hub
@@ -37,6 +65,7 @@ const clientSortFilter = document.getElementById("clientSortFilter");
 // PAGE TITLES
 
 const pageTitles = {
+        "client-card": "Karton klijenta",
     dashboard: "Početna",
     clients: "Moji klijenti",
     training: "Planovi treninga",
@@ -798,9 +827,12 @@ function createClientCard(client) {
     );
 
     profileButton.type = "button";
-    profileButton.disabled = true;
-    profileButton.title =
-        "Karton klijenta biće dostupan uskoro.";
+   profileButton.disabled = !clientCardReady;
+profileButton.title = "Otvori karton klijenta";
+
+profileButton.addEventListener("click", () => {
+    showClientCard(client.id);
+});
 
     profileButton.append(
         createIcon("user-round"),
@@ -1168,7 +1200,133 @@ function initializeClientManagement() {
 // =============================================
 // MOBILE SIDEBAR
 // =============================================
+// =============================================
+// CLIENT CARD MANAGEMENT
+// =============================================
 
+let selectedCardClientId = null;
+let clientCardReady = false;
+
+function isAnyClientCardSaving() {
+    return (
+        isClientCardSaving() ||
+        isMeasurementSaving() ||
+        isClientNoteSaving() ||
+        isClientPhotoSaving()
+    );
+}
+
+function resetAllClientCardModules() {
+    resetClientMeasurements();
+    resetClientNotes();
+    resetClientPhotos();
+    closeClientCard();
+
+    selectedCardClientId = null;
+}
+
+async function handleClientCardTabChange({
+    tab,
+    clientId
+}) {
+    if (
+        currentPage !== "client-card" ||
+        selectedCardClientId !== clientId ||
+        getSelectedClient()?.id !== clientId ||
+        getActiveClientTab() !== tab
+    ) {
+        return;
+    }
+
+    if (tab === "progress") {
+        await Promise.all([
+            loadClientMeasurements(clientId),
+            loadClientPhotos(clientId)
+        ]);
+    }
+
+    if (tab === "notes") {
+        await loadClientNotes(clientId);
+    }
+}
+
+async function showClientCard(clientId) {
+    if (!clientCardReady) {
+        showToast(
+            "Karton klijenta trenutno nije dostupan.",
+            "error"
+        );
+        return;
+    }
+
+    if (isAnyClientCardSaving()) {
+        showToast(
+            "Sačekaj da se završi čuvanje podataka.",
+            "info"
+        );
+        return;
+    }
+
+    const client = assignedClients.find(
+        item => item.id === clientId
+    );
+
+    if (!client) {
+        showToast(
+            "Nemaš pristup ovom klijentu.",
+            "error"
+        );
+        return;
+    }
+
+    resetAllClientCardModules();
+
+    selectedCardClientId = clientId;
+
+    navigateTo("client-card");
+
+    await openClientCard(clientId);
+}
+
+function initializeClientCardModules() {
+    const cardInitialized =
+        initializeTrainerClientCard({
+            onTabChange: handleClientCardTabChange
+        });
+
+    const measurementsInitialized =
+        initializeTrainerClientMeasurements();
+
+    const notesInitialized =
+        initializeTrainerClientNotes();
+
+    const photosInitialized =
+        initializeTrainerClientPhotos();
+
+    clientCardReady = Boolean(
+        cardInitialized &&
+        measurementsInitialized &&
+        notesInitialized &&
+        photosInitialized
+    );
+
+    if (!clientCardReady) {
+        console.error(
+            "Client card initialization failed.",
+            {
+                cardInitialized,
+                measurementsInitialized,
+                notesInitialized,
+                photosInitialized
+            }
+        );
+
+        showToast(
+            "Neki moduli kartona nisu dostupni.",
+            "error"
+        );
+    }
+}
 function openSidebar() {
     sidebar.classList.add("open");
     sidebarOverlay.classList.add("active");
@@ -1198,6 +1356,40 @@ function toggleSidebar() {
 // =============================================
 
 function navigateTo(page, updateUrl = true) {
+        if (
+        currentPage === "client-card" &&
+        page !== "client-card"
+    ) {
+        if (isAnyClientCardSaving()) {
+            showToast(
+                "Sačekaj da se završi čuvanje podataka.",
+                "info"
+            );
+
+            window.history.replaceState(
+                null,
+                "",
+                "#client-card"
+            );
+
+            return;
+        }
+
+        resetAllClientCardModules();
+    }
+
+    if (
+        page === "client-card" &&
+        !selectedCardClientId
+    ) {
+        page = "clients";
+
+        window.history.replaceState(
+            null,
+            "",
+            "#clients"
+        );
+    }
     if (
         !Object.prototype.hasOwnProperty.call(
             pageTitles,
@@ -1320,7 +1512,13 @@ function initializeNavigation() {
 
 async function logout() {
     if (isLoggingOut) return;
-
+    if (isAnyClientCardSaving()) {
+        showToast(
+            "Sačekaj da se završi čuvanje podataka.",
+            "info"
+        );
+        return;
+    }
     const confirmed = window.confirm(
         "Da li želiš da se odjaviš sa portala?"
     );
@@ -1388,6 +1586,7 @@ function initializeLogout() {
 function initializeSessionMonitoring() {
     supabase.auth.onAuthStateChange(event => {
         if (event === "SIGNED_OUT") {
+                resetAllClientCardModules();
             currentUser = null;
             currentProfile = null;
             assignedClients = [];
@@ -1418,7 +1617,26 @@ async function recheckAccountStatus() {
         if (!allowed) return;
 
         await renderTrainerInformation();
-        await refreshTrainerData();
+
+const refreshed = await refreshTrainerData();
+
+if (
+    currentPage === "client-card" &&
+    (
+        !refreshed ||
+        !assignedClients.some(
+            client => client.id === selectedCardClientId
+        )
+    )
+) {
+    resetAllClientCardModules();
+    navigateTo("clients");
+
+    showToast(
+        "Pristup kartonu trenutno nije dostupan.",
+        "error"
+    );
+}
 
     } catch (error) {
         console.error(
@@ -1525,6 +1743,8 @@ async function initializePortal() {
         // Dodavanje novih klijenata
 
         initializeClientManagement();
+
+        initializeClientCardModules();
 
         // Odjava
 
